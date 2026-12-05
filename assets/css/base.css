@@ -1247,3 +1247,9 @@ main:focus, .pied:focus { outline: none; }
   .note-interne__bascule { border-color: transparent; border-block-width: 11px; background-clip: padding-box; box-shadow: inset 0 0 0 1px #E8D9A6; margin-block: calc(.1em - 10px) calc(.25rem - 10px); }
   .note-interne--repliee .note-interne__bascule { margin-block: -10px; }
 }
+
+/* Texte repris du site actuel (publié par le client) : remplace un bloc .tc.
+   <div class="repris"><p>texte mot pour mot</p><p class="repris__note">Repris du site actuel, à valider.</p></div> */
+.repris { margin: var(--sp-3) 0; }
+.repris > p { margin: 0 0 var(--sp-2); }
+.repris__note { font-size: var(--fs-xs); font-style: italic; }
