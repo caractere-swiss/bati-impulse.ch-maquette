@@ -80,3 +80,35 @@
 @media (min-width: 1024px) and (min-height: 640px) {
   main.crans .chantiers-phases .phase__visuel .dessin { max-height: clamp(64px, 10svh, 120px); }
 }
+
+/* Bâtiment cliquable par chantier : une zone choisie s'allume en vert, sa légende s'ouvre. */
+.chantier-bat { margin: var(--sp-6) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-6); align-items: start; }
+.chantier-bat__dessin { max-width: 440px; width: 100%; }
+.bat-svg { width: 100%; height: auto; }
+.bat-svg [data-z] { cursor: pointer; transition: stroke var(--t-base) ease, filter var(--t-base) ease; }
+.bat-svg [data-z] > * { fill: transparent; pointer-events: all; }
+.bat-svg [data-z] .leger { fill: none; }
+.chantier-bat[data-actif="toit"] [data-z="toit"],
+.chantier-bat[data-actif="facade"] [data-z="facade"],
+.chantier-bat[data-actif="fenetres"] [data-z="fenetres"],
+.chantier-bat[data-actif="sous-sol"] [data-z="sous-sol"],
+.chantier-bat[data-actif="chaufferie"] [data-z="chaufferie"],
+.chantier-bat[data-actif="pac"] [data-z="pac"] { stroke: var(--c-accent); stroke-width: 2.6; filter: drop-shadow(0 0 5px rgba(16, 199, 110, .55)); }
+.chantier-bat__legende { margin: 0 0 var(--sp-3); }
+.zone-chips { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.zone-chip {
+  min-height: 44px; padding: .5em 1.1em;
+  border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: var(--c-white); color: var(--c-ink);
+  font: inherit; font-weight: var(--fw-medium); cursor: pointer;
+  transition: background var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+.zone-chip:hover { border-color: var(--c-accent); }
+.zone-chip[aria-pressed="true"] { background: var(--c-ink); color: var(--c-white); border-color: var(--c-ink); }
+.zone-chip:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.zone-legende__titre { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); }
+.zone-legende + .zone-legende { margin-top: var(--sp-4); }
+.js .zone-legende { display: none; }
+.js .zone-legende.est-ouverte { display: block; }
+html:not(.js) .zone-chips, html:not(.js) .zone-invite { display: none; }
+@media (max-width: 1023px) { .chantier-bat { grid-template-columns: minmax(0, 1fr); } .chantier-bat__dessin { max-width: 360px; } }

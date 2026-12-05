@@ -71,6 +71,19 @@
 @keyframes accueil-tracer { to { stroke-dashoffset: 0; } }
 @keyframes accueil-fondu { to { opacity: 1; } }
 
+/* Illumination, une fois le croquis tracé : le toit, l'enveloppe, les fenêtres puis le socle
+   s'allument tour à tour en vert (« du toit aux fondations », maquette montrée le 28.08).
+   Sans effet en mouvement réduit ; le survol des pastilles reprend la main ensuite. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-svg .zone-toit      { animation: accueil-allumer 1.5s ease 2.5s backwards; }
+  .hero-svg .zone-enveloppe { animation: accueil-allumer 1.5s ease 3.0s backwards; }
+  .hero-svg .zone-fenetres  { animation: accueil-allumer 1.5s ease 3.5s backwards; }
+  .hero-svg .zone-socle     { animation: accueil-allumer 1.5s ease 4.0s backwards; }
+}
+@keyframes accueil-allumer {
+  35%, 60% { stroke: var(--c-accent); stroke-width: 2.6; filter: drop-shadow(0 0 6px rgba(16, 199, 110, .6)); }
+}
+
 /* Zone mise en valeur au survol ou au focus d'une pastille */
 .hero-svg.z-tout .zone-toit, .hero-svg.z-tout .zone-enveloppe, .hero-svg.z-tout .zone-socle,
 .hero-svg.z-enveloppe .zone-enveloppe,

@@ -30,11 +30,28 @@
     { id: "chauffez-renouvelable", nom: "Chauffez renouvelable", desc: "Conseil pour le remplacement d'un chauffage fossile par une solution renouvelable." }
   ];
   var TYPES_BATIMENT = [
-    "Maison individuelle",
-    "Immeuble d'habitation",
-    "PPE ou copropriété",
-    "Bâtiment mixte (habitation et commerce)",
-    "Autre"
+    "Maison individuelle (1 ou 2 logements)",
+    "Immeuble collectif (3 à 10 logements)",
+    "Immeuble collectif (11 à 20 logements)",
+    "Immeuble collectif (21 à 30 logements)",
+    "Immeuble collectif (plus de 31 logements)",
+    "Autre (bâtiment administratif, école, hôtel, restaurant, commerce)"
+  ];
+  var SUBVENTION = [
+    ["oui", "Oui, je souhaite que Bâti Impulse prenne en charge ces démarches administratives"],
+    ["non", "Non, je prends en charge ces démarches administratives"]
+  ];
+  var PLANS = [
+    ["oui", "Oui, j'ai des plans détaillés du bâtiment à remettre"],
+    ["non", "Non, je n'ai aucun plan : Bâti Impulse réalise les relevés nécessaires"],
+    ["doute", "J'ai un doute : mes plans sont peut-être incomplets"]
+  ];
+  var RAISONS = [
+    "Une vente immobilière",
+    "Un remplacement de chaudière",
+    "Bénéficier d'une subvention",
+    "Réaliser une rénovation",
+    "Identifier des mesures d'amélioration"
   ];
   var ETAPES = ["Certificat", "Bâtiment", "Coordonnées", "Récapitulatif"];
 
@@ -66,6 +83,7 @@
         '</label>';
     }).join("");
 
+    function opts(l){return '<option value="">Choisir…</option>' + l.map(function(x){var v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return '<option value="'+esc(v)+'">'+esc(t)+'</option>';}).join('');}
     var optionsType = '<option value="">Choisir…</option>' + TYPES_BATIMENT.map(function (t) {
       return '<option>' + esc(t) + '</option>';
     }).join("");
@@ -133,6 +151,20 @@
                 '<div class="suffixe"><input type="text" id="cmd-surface" name="surface" inputmode="numeric" aria-describedby="cmd-err-surface"><span class="suffixe__txt" aria-hidden="true">m²</span></div>' +
                 '<p class="champ__erreur" id="cmd-err-surface"></p>' +
               '</div>' +
+            '</div>' +
+            '<div class="champ">' +
+              '<label class="champ__label" for="cmd-subv">Demande de subvention</label>' +
+              '<select id="cmd-subv" name="subvention" required aria-describedby="cmd-err-subv">' + opts(SUBVENTION) + '</select>' +
+              '<p class="champ__erreur" id="cmd-err-subv"></p>' +
+            '</div>' +
+            '<div class="champ">' +
+              '<label class="champ__label" for="cmd-plans">Plans détaillés du bâtiment</label>' +
+              '<select id="cmd-plans" name="plans" required aria-describedby="cmd-err-plans">' + opts(PLANS) + '</select>' +
+              '<p class="champ__erreur" id="cmd-err-plans"></p>' +
+            '</div>' +
+            '<div class="champ">' +
+              '<label class="champ__label" for="cmd-raison">Raison de la commande <span class="champ__facultatif">(facultatif)</span></label>' +
+              '<select id="cmd-raison" name="raison">' + opts(RAISONS) + '</select>' +
             '</div>' +
           '</section>' +
 
@@ -303,6 +335,9 @@
       if (!rue.value.trim()) erreurs.push([rue, "Indiquez la rue et le numéro du bâtiment."]);
       if (!/^[0-9]{4}$/.test(npa.value.trim())) erreurs.push([npa, npa.value.trim() ? "Le NPA compte quatre chiffres." : "Indiquez le NPA."]);
       if (!loc.value.trim()) erreurs.push([loc, "Indiquez la localité."]);
+      var sv = v("#cmd-subv"), pl = v("#cmd-plans");
+      if (!sv.value) erreurs.push([sv, "Indiquez si vous souhaitez une demande de subvention."]);
+      if (!pl.value) erreurs.push([pl, "Indiquez si vous avez des plans du bâtiment."]);
       if (an.value.trim() && !/^[0-9]{4}$/.test(an.value.trim())) erreurs.push([an, "L'année s'écrit avec quatre chiffres."]);
       if (surf.value.trim() && !/^[0-9\s'’.,]+$/.test(surf.value.trim())) erreurs.push([surf, "Indiquez la surface en chiffres."]);
     }
@@ -333,6 +368,9 @@
       ["Certificat", cert ? cert.nom : ""],
       ["Type de bâtiment", d.get("type")],
       ["Adresse", [d.get("rue"), [d.get("npa"), d.get("localite")].join(" ")].join(", ")],
+      ["Demande de subvention", d.get("subvention") === "oui" ? "Prise en charge par Bâti Impulse" : "À ma charge"],
+      ["Plans du bâtiment", {oui:"Disponibles", non:"Aucun plan, relevés à faire", doute:"Peut-être incomplets"}[d.get("plans")] || ""],
+      ["Raison de la commande", d.get("raison") || "Non indiquée"],
       ["Année de construction", d.get("annee") || "Non indiquée"],
       ["Surface approximative", d.get("surface") ? d.get("surface") + " m²" : "Non indiquée"],
       ["Vous êtes", d.get("profil")],

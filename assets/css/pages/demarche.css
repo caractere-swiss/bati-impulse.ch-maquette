@@ -1,0 +1,86 @@
+/* Page « Notre démarche » : le fil d'un projet, de la visite à la réception.
+   Le dessin reste à l'écran, les étapes défilent à côté, un état du bâtiment par étape. */
+.demarche__grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.demarche__scene {
+  position: sticky;
+  top: 88px;
+  height: min(78vh, 640px);
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+.demarche-svg { width: 100%; max-height: 100%; height: auto; }
+.demarche-svg .leger { opacity: .4; }
+.demarche-svg .demarche-lib { fill: currentColor; stroke: none; font-size: 11px; font-weight: 500; }
+
+.demarche__etapes { list-style: none; margin: 0; padding: 0; }
+.demarche__etape {
+  min-height: 70vh;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: .75rem;
+  scroll-margin-top: 96px;
+  padding-left: var(--sp-4, 1rem);
+  border-left: 3px solid var(--c-line);
+  transition: border-color var(--t-slow) var(--ease);
+}
+.demarche__etape.est-active { border-left-color: var(--c-accent); }
+.demarche__num { font-size: var(--fs-sm); font-weight: var(--fw-medium); letter-spacing: .12em; color: var(--fg-muted); margin: 0; }
+.demarche__titre { margin: 0; }
+
+/* États du dessin : les groupes e-* se tracent quand la scène atteint leur étape */
+.demarche-svg [class^="e-"] > * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--t-slow) var(--ease); }
+.demarche__scene[data-etape="1"] .e-loupe > *,
+.demarche__scene:is([data-etape="2"],[data-etape="3"]) .e-mesure > *,
+.demarche__scene:is([data-etape="3"],[data-etape="4"],[data-etape="5"],[data-etape="6"]) .e-variantes > *,
+.demarche__scene:is([data-etape="4"],[data-etape="5"],[data-etape="6"]) .e-dossier > *,
+.demarche__scene[data-etape="5"] .e-chantier > * { stroke-dashoffset: 0; }
+.demarche-svg .e-variantes, .demarche-svg .e-dossier { color: var(--c-accent); }
+
+/* Zones : vert à l'étape qui les concerne, puis tout le bâtiment à la réception */
+.demarche-svg [class*="zone-"] { transition: stroke var(--t-slow) var(--ease), opacity var(--t-slow) var(--ease); }
+.demarche__scene[data-etape="2"] .zone-enveloppe,
+.demarche__scene[data-etape="3"] :is(.zone-toit, .zone-fenetres),
+.demarche__scene[data-etape="5"] :is(.zone-sous-sol, .zone-chaufferie) { stroke: var(--c-accent); opacity: 1; }
+.demarche-svg .zone-sous-sol, .demarche-svg .zone-chaufferie { opacity: 0; }
+.demarche__scene:is([data-etape="5"],[data-etape="6"]) :is(.zone-sous-sol, .zone-chaufferie) { opacity: 1; }
+.demarche-svg .lumiere { fill: var(--c-accent); fill-opacity: 0; stroke: none; transition: fill-opacity 1.2s var(--ease); }
+.demarche__scene[data-etape="6"] .lumiere { fill-opacity: .16; }
+.demarche__scene[data-etape="6"] [class*="zone-"] { stroke: var(--c-accent); opacity: 1; }
+
+/* Points de navigation */
+.demarche__points { list-style: none; margin: 0; padding: 0; position: absolute; right: 0; top: 50%; translate: 0 -50%; display: grid; gap: 4px; }
+.demarche__points a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-pill); text-decoration: none; }
+.demarche__points a::before { content: ""; width: 12px; height: 12px; border-radius: var(--r-pill); border: 1.5px solid var(--fg); transition: background var(--t-base) ease, border-color var(--t-base) ease; }
+.demarche__points a[aria-current="step"]::before { background: var(--c-accent); border-color: var(--c-accent); }
+
+main.crans .section.demarche { scroll-snap-align: none; }
+
+@media (max-width: 899px) {
+  .demarche__grille { grid-template-columns: 1fr; }
+  .demarche__scene { top: 72px; height: 36vh; z-index: 1; background: var(--bg); }
+  .demarche__etape { min-height: 56vh; scroll-margin-top: calc(72px + 36vh); }
+  .demarche__points { display: none; }
+}
+
+/* Sans JavaScript ou mouvement réduit : tout est montré, rien ne bouge, rien ne colle */
+@media (prefers-reduced-motion: reduce) {
+  .demarche__scene { position: static; height: auto; }
+  .demarche-svg [class^="e-"] > * { stroke-dashoffset: 0 !important; transition: none !important; }
+  .demarche-svg .e-loupe { display: none; }
+  .demarche-svg [class*="zone-"] { stroke: var(--c-accent); opacity: 1; transition: none; }
+  .demarche-svg .lumiere { fill-opacity: .16; transition: none; }
+  .demarche__etape { min-height: 0; padding-block: var(--sp-5, 1.5rem); transition: none; }
+  .demarche__points { display: none; }
+}
+html:not(.js) .demarche__scene { position: static; height: auto; }
+html:not(.js) .demarche-svg [class^="e-"] > * { stroke-dashoffset: 0; }
+html:not(.js) .demarche-svg .e-loupe { display: none; }
+html:not(.js) .demarche-svg [class*="zone-"] { stroke: var(--c-accent); opacity: 1; }
+html:not(.js) .demarche-svg .lumiere { fill-opacity: .16; }
+html:not(.js) .demarche__etape { min-height: 0; }
+html:not(.js) .demarche__points { display: none; }

@@ -32,3 +32,10 @@
   .apropos-entreprise .cadre-photo .dessin,
   .apropos-entreprise .cadre-photo--grand .dessin { max-height: 170px; }
 }
+
+/* Équipe : noms et fonctions repris du site actuel, sans portrait (D8). */
+.equipe { margin-top: var(--sp-5); }
+.equipe__liste { list-style: none; margin: var(--sp-2) 0 var(--sp-2); padding: 0; display: grid; gap: var(--sp-2); }
+.equipe__liste li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+.equipe__nom { font-weight: var(--fw-medium); }
+.equipe__fonction { color: var(--fg-muted); font-size: var(--fs-sm); }

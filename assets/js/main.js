@@ -297,7 +297,7 @@
      de pavé tactile. Ici : un pas de molette (ou un geste cumulé de plus de
      30 px) fait passer à la section suivante ou précédente, en défilement doux.
      Une section plus haute que l'écran se lit librement jusqu'à son bord, puis
-     le geste suivant cranque. Actif seulement : main.crans, écran >= 1024 x 640,
+     le geste suivant cranque. Actif seulement : main.crans, écran >= 1024 x 780,
      pointeur fin (souris, pavé tactile), sans mouvement réduit, surcouche et
      menu fermés. Ailleurs, le CSS garde un repli « proximity » non bloquant. */
   function initCrans() {

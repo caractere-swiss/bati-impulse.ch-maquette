@@ -16,6 +16,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/commande-cecb.js" defer></script>
+  <script src="assets/js/pages/chantier-batiment.js" defer></script>
 </head>
 <body>
   <div class="bandeau-previsualisation" role="note" style="background:#0b3d2e;color:#fff;text-align:center;padding:.5rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif">Préversion de travail : textes et dessins provisoires, non validés par le client.</div>
@@ -40,6 +41,7 @@
               <li><a href="cecb.html">CECB / CECB Plus</a></li>
               <li><a href="justificatif-thermique.html">Justificatif thermique</a></li>
               <li><a href="renovation-pilotage.html">Rénovation et pilotage de travaux</a></li>
+              <li><a href="notre-demarche.html">Notre démarche</a></li>
             </ul>
           </li>
           <li><a href="ressources.html" aria-current="page">Ressources</a></li>
@@ -195,6 +197,106 @@
               <div><dt>Interlocuteur</dt><dd>1</dd></div>
             </dl>
           </header>
+          <figure class="chantier-bat" data-chantier-bat data-actif="aucun">
+            <div class="chantier-bat__dessin">
+              <svg class="dessin bat-svg" viewBox="0 0 560 520" aria-hidden="true" focusable="false">
+                <g class="leger"><path d="M24 430H536"/><path d="M118 150H462"/></g>
+                <g data-z="toit">
+                  <path d="M124 152L280 68L436 152"/>
+                  <path d="M140 143V150M420 143V150"/>
+                  <path d="M318 88V64H340V100"/>
+                </g>
+                <g data-z="facade">
+                  <path d="M140 150V430H420V150"/>
+                  <path d="M140 222H420M140 292H420M140 362H420" class="leger"/>
+                </g>
+                <g data-z="fenetres">
+                  <rect x="164" y="170" width="34" height="38" rx="5"/><rect x="226" y="170" width="34" height="38" rx="5"/><rect x="300" y="170" width="34" height="38" rx="5"/><rect x="362" y="170" width="34" height="38" rx="5"/>
+                  <rect x="164" y="240" width="34" height="38" rx="5"/><rect x="226" y="240" width="34" height="38" rx="5"/><rect x="300" y="240" width="34" height="38" rx="5"/><rect x="362" y="240" width="34" height="38" rx="5"/>
+                  <rect x="164" y="310" width="34" height="38" rx="5"/><rect x="226" y="310" width="34" height="38" rx="5"/><rect x="300" y="310" width="34" height="38" rx="5"/><rect x="362" y="310" width="34" height="38" rx="5"/>
+                </g>
+                <g class="leger">
+                  <path d="M258 430V388Q280 376 302 388V430"/>
+                  <rect x="164" y="380" width="54" height="34" rx="5"/><rect x="342" y="380" width="54" height="34" rx="5"/>
+                </g>
+                <g data-z="sous-sol">
+                  <path d="M140 430V500H420V430"/>
+                </g>
+                <g data-z="chaufferie">
+                  <rect x="332" y="442" width="76" height="46" rx="5"/>
+                  <circle cx="358" cy="465" r="10"/>
+                  <path d="M384 452V478"/>
+                </g>
+                <g data-z="pac">
+                  <rect x="452" y="372" width="56" height="58" rx="5"/>
+                  <circle cx="480" cy="401" r="16"/>
+                  <path d="M480 385V417M464 401H496" class="leger"/>
+                </g>
+              </svg>
+            </div>
+            <div class="chantier-bat__zones">
+              <figcaption class="chantier-bat__legende petit texte-muet">Un chantier, zone par zone : choisissez une partie du bâtiment (ou touchez-la sur le dessin).</figcaption>
+              <ul class="zone-chips" role="list">
+              <li><button type="button" class="zone-chip" id="chip-toit" data-z="toit" aria-pressed="false" aria-controls="leg-toit">Toit</button></li>
+              <li><button type="button" class="zone-chip" id="chip-facade" data-z="facade" aria-pressed="false" aria-controls="leg-facade">Façade</button></li>
+              <li><button type="button" class="zone-chip" id="chip-fenetres" data-z="fenetres" aria-pressed="false" aria-controls="leg-fenetres">Fenêtres</button></li>
+              <li><button type="button" class="zone-chip" id="chip-sous-sol" data-z="sous-sol" aria-pressed="false" aria-controls="leg-sous-sol">Sous-sol</button></li>
+              <li><button type="button" class="zone-chip" id="chip-chaufferie" data-z="chaufferie" aria-pressed="false" aria-controls="leg-chaufferie">Chaufferie</button></li>
+              <li><button type="button" class="zone-chip" id="chip-pac" data-z="pac" aria-pressed="false" aria-controls="leg-pac">Pompe à chaleur</button></li>
+              </ul>
+              <div class="zone-legendes" aria-live="polite">
+                <p class="zone-invite petit texte-muet">Aucune zone choisie.</p>
+            <div class="zone-legende" id="leg-toit" data-z="toit" role="region" aria-labelledby="chip-toit">
+              <h4 class="zone-legende__titre">Le toit</h4>
+              <div class="tc tc--court" data-mots="40">
+                <p class="tc__marque">[TEXTE CLIENT]</p>
+                <p class="tc__intention">Ce qui a été fait ici sur ce chantier : le constat, les travaux, l'effet pour les occupants. Texte du client, d'un chantier réel et avec l'accord du propriétaire.</p>
+                <p class="tc__cible">Environ 40 mots</p>
+              </div>
+            </div>
+            <div class="zone-legende" id="leg-facade" data-z="facade" role="region" aria-labelledby="chip-facade">
+              <h4 class="zone-legende__titre">La façade</h4>
+              <div class="tc tc--court" data-mots="40">
+                <p class="tc__marque">[TEXTE CLIENT]</p>
+                <p class="tc__intention">Ce qui a été fait ici sur ce chantier : le constat, les travaux, l'effet pour les occupants. Texte du client, d'un chantier réel et avec l'accord du propriétaire.</p>
+                <p class="tc__cible">Environ 40 mots</p>
+              </div>
+            </div>
+            <div class="zone-legende" id="leg-fenetres" data-z="fenetres" role="region" aria-labelledby="chip-fenetres">
+              <h4 class="zone-legende__titre">Les fenêtres</h4>
+              <div class="tc tc--court" data-mots="40">
+                <p class="tc__marque">[TEXTE CLIENT]</p>
+                <p class="tc__intention">Ce qui a été fait ici sur ce chantier : le constat, les travaux, l'effet pour les occupants. Texte du client, d'un chantier réel et avec l'accord du propriétaire.</p>
+                <p class="tc__cible">Environ 40 mots</p>
+              </div>
+            </div>
+            <div class="zone-legende" id="leg-sous-sol" data-z="sous-sol" role="region" aria-labelledby="chip-sous-sol">
+              <h4 class="zone-legende__titre">Le sous-sol</h4>
+              <div class="tc tc--court" data-mots="40">
+                <p class="tc__marque">[TEXTE CLIENT]</p>
+                <p class="tc__intention">Ce qui a été fait ici sur ce chantier : le constat, les travaux, l'effet pour les occupants. Texte du client, d'un chantier réel et avec l'accord du propriétaire.</p>
+                <p class="tc__cible">Environ 40 mots</p>
+              </div>
+            </div>
+            <div class="zone-legende" id="leg-chaufferie" data-z="chaufferie" role="region" aria-labelledby="chip-chaufferie">
+              <h4 class="zone-legende__titre">La chaufferie</h4>
+              <div class="tc tc--court" data-mots="40">
+                <p class="tc__marque">[TEXTE CLIENT]</p>
+                <p class="tc__intention">Ce qui a été fait ici sur ce chantier : le constat, les travaux, l'effet pour les occupants. Texte du client, d'un chantier réel et avec l'accord du propriétaire.</p>
+                <p class="tc__cible">Environ 40 mots</p>
+              </div>
+            </div>
+            <div class="zone-legende" id="leg-pac" data-z="pac" role="region" aria-labelledby="chip-pac">
+              <h4 class="zone-legende__titre">La pompe à chaleur</h4>
+              <div class="tc tc--court" data-mots="40">
+                <p class="tc__marque">[TEXTE CLIENT]</p>
+                <p class="tc__intention">Ce qui a été fait ici sur ce chantier : le constat, les travaux, l'effet pour les occupants. Texte du client, d'un chantier réel et avec l'accord du propriétaire.</p>
+                <p class="tc__cible">Environ 40 mots</p>
+              </div>
+            </div>
+              </div>
+            </div>
+          </figure>
         </article>
         
       </div>
@@ -391,8 +493,10 @@
             <li><a href="cecb.html">CECB / CECB Plus</a></li>
             <li><a href="justificatif-thermique.html">Justificatif thermique</a></li>
             <li><a href="renovation-pilotage.html">Rénovation et pilotage de travaux</a></li>
+            <li><a href="notre-demarche.html">Notre démarche</a></li>
             <li><a href="ressources.html">Ressources</a></li>
             <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="durabilite.html">Durabilité</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
