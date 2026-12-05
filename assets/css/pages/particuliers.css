@@ -1,0 +1,19 @@
+/* Page Particuliers · styles propres. .picto, .fiche, .faq, .appel__actions : socle (base.css §27). */
+
+.situation { gap: 0; }
+.situation .picto { margin-bottom: var(--sp-4); }
+.situation .tc { margin-top: var(--sp-4); }
+
+.comparatif .card { gap: 0; }
+.comparatif .card__pied { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.comparatif__dessin { max-width: 380px; margin-inline: auto; }
+
+/* Parcours : colonnes « Vous / Nous » sous les étapes */
+.parcours__duo { margin-top: var(--sp-7); }
+.parcours .counts { margin-top: var(--sp-7); }
+
+
+/* Marge d'un écran (1440 x 900 : 828 px utiles, cible 804 px au plus) pour « Les situations ». */
+@media (min-width: 1024px) and (min-height: 640px) {
+  main.crans > .section[aria-labelledby="situations-titre"] { padding-block: clamp(2rem, .25rem + 4svh, 6rem); }
+}

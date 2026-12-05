@@ -1,0 +1,36 @@
+/* Article permanent « Loi sur l'énergie 2025 » · styles propres.
+   Page de texte long : main sans .crans (pas de défilement par crans).
+   .bandeau-redaction, .sommaire-page, .appel__actions, lien actif parent : socle (base.css §27). */
+.article .tc { max-width: none; }
+
+.article-hero h1 { max-width: 24ch; min-width: min(100%, 16em); font-size: var(--fs-2xl); text-wrap: balance; }
+.article-hero .page-hero__grille { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); }
+@media (max-width: 1023px) { .article-hero .page-hero__grille { grid-template-columns: minmax(0, 1fr); } }
+.article-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-5); color: var(--fg-muted); font-size: var(--fs-sm); }
+.article-meta li { display: inline-flex; gap: .4em; align-items: center; }
+
+/* Grille article + sommaire collant */
+.article-grille { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, var(--max-etroit)); gap: clamp(2rem, 1rem + 4vw, 5rem); justify-content: center; align-items: start; }
+@media (max-width: 1023px) { .article-grille { grid-template-columns: minmax(0, 1fr); } }
+
+.article { max-width: none; }
+.article h2:first-of-type + .tc { margin-top: 0; }
+.article-chapeau { font-size: var(--fs-md); }
+
+.changements { padding: 0 !important; display: grid; gap: var(--sp-3); }
+.changements > li { display: flex; gap: var(--sp-4); align-items: flex-start; padding: var(--sp-4); border-radius: var(--r-md); border: 1px solid var(--line); margin: 0 !important; }
+.changements__num { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--c-accent); color: var(--c-ink); font-weight: var(--fw-medium); }
+.changements p + p { margin-top: .25rem; }
+
+.profils { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-7) !important; }
+.profil { border-radius: var(--r-lg); background: var(--c-bg); padding: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.profil h2 { margin-top: var(--sp-4) !important; font-size: var(--fs-lg) !important; }
+.profil .tc { margin-top: var(--sp-4); }
+.profil__dessin { max-width: 200px; }
+@media (max-width: 767px) { .profils { grid-template-columns: minmax(0, 1fr); } }
+
+.liens-services { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-6); }
+
+.sources { display: grid; gap: 0; margin-top: var(--sp-5); border-top: 1px solid var(--line); }
+.sources > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+
