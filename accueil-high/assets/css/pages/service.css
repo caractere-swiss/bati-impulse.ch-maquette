@@ -1,0 +1,47 @@
+
+.card > .picto { margin-bottom: var(--sp-4); }
+
+
+.card .tc, .card .puces, .card .fiche { margin-top: var(--sp-4); }
+.card__pied { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+
+
+.sommaire .card__numero { margin-bottom: var(--sp-4); }
+
+
+.service-dessin { max-width: 440px; margin-inline: auto; }
+
+.steps + .steps__interlocuteur { margin-top: var(--sp-6); }
+.counts { margin-top: var(--sp-7); }
+
+
+.variantes { margin-top: var(--sp-3); display: grid; gap: .4rem; padding-left: 1.1rem; }
+.variantes li { list-style: disc; }
+
+
+.tete-duo { margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.duo.tete-duo > .section__tete { margin-bottom: 0; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  main.crans .tete-duo { margin-bottom: clamp(1.25rem, .5rem + 2.5svh, 3rem); }
+}
+
+.grille--dessin { align-items: center; }
+.grille--dessin > .service-dessin { width: 100%; max-width: 360px; }
+@media (min-width: 1024px) {
+  .grille--3.grille--dessin { grid-template-columns: minmax(0, .7fr) minmax(0, 1.15fr) minmax(0, 1.15fr); }
+}
+@media (max-width: 1023px) {
+  .grille--dessin > .service-dessin { grid-column: 1 / -1; max-width: 320px; }
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  main.crans .grille--3.grille--dessin { grid-template-columns: minmax(0, .55fr) minmax(0, 1.2fr) minmax(0, 1.2fr); }
+  main.crans .grille--dessin > .service-dessin { max-width: 280px; }
+  main.crans .grille--dessin > .card { padding: clamp(1.25rem, .5rem + 2svh, 2rem); }
+  main.crans .grille--dessin .card .tc,
+  main.crans .grille--dessin .card .puces { margin-top: var(--sp-3); }
+  
+  main.crans .tete-duo .tc--court .tc__intention,
+  main.crans .grille--dessin .tc--court .tc__intention { font-size: var(--fs-sm); }
+  main.crans .duo.tete-duo { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: var(--sp-6); }
+}

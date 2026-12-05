@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Carnet de chantier ouvert avec crayon">
+  <!-- Carnet à spirale ouvert : croquis à gauche, liste cochée à droite. -->
+  <path d="M60 70L196 62L200 246L66 252Z"/>
+  <path d="M204 62L340 70L334 252L200 246Z"/>
+  <g opacity=".7">
+    <path d="M196 74c4-2 8-2 12 0M196 98c4-2 8-2 12 0M196 122c4-2 8-2 12 0M196 146c4-2 8-2 12 0M196 170c4-2 8-2 12 0M196 194c4-2 8-2 12 0M197 218c4-2 8-2 12 0"/>
+  </g>
+  <!-- croquis de façade -->
+  <g opacity=".8">
+    <path d="M92 196V136l46-30 46 30v60"/>
+    <path d="M84 196h108"/>
+    <path d="M106 150h20v18h-20zM150 150h20v18h-20z" opacity=".6"/>
+    <path d="M130 196v-22h16v22" opacity=".6"/>
+  </g>
+  <path d="M88 220l92-4" opacity=".4"/>
+  <!-- liste cochée -->
+  <g>
+    <path d="M226 100h12v12h-12zM226 136h12v12h-12zM226 172h12v12h-12z" opacity=".8"/>
+    <path d="M229 106l3 3 6-7M229 142l3 3 6-7" stroke="#10C76E" stroke-width="2.4"/>
+    <path d="M250 106h66M250 142h56M250 178h62" opacity=".5"/>
+    <path d="M226 212h84" opacity=".3"/>
+  </g>
+  <!-- crayon -->
+  <g transform="rotate(-52 330 230)">
+    <rect x="300" y="222" width="96" height="14" rx="4"/>
+    <path d="M300 222l-18 7 18 7"/>
+    <path d="M287 226.8v4.4" stroke="#10C76E" stroke-width="2.4"/>
+  </g>
+</svg>

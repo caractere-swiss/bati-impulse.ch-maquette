@@ -1,0 +1,19 @@
+
+
+.situation { gap: 0; }
+.situation .picto { margin-bottom: var(--sp-4); }
+.situation .tc { margin-top: var(--sp-4); }
+
+.comparatif .card { gap: 0; }
+.comparatif .card__pied { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.comparatif__dessin { max-width: 380px; margin-inline: auto; }
+
+
+.parcours__duo { margin-top: var(--sp-7); }
+.parcours .counts { margin-top: var(--sp-7); }
+
+
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  main.crans > .section[aria-labelledby="situations-titre"] { padding-block: clamp(2rem, .25rem + 4svh, 6rem); }
+}

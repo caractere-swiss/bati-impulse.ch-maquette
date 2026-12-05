@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#013334" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Croquis d'une maison individuelle">
+  <!-- Croquis d'architecte : maison individuelle à toit à deux pans. Trait seul, lignes de construction qui dépassent. -->
+  <g opacity=".35"><path d="M30 252H372"/><path d="M48 262H354" stroke-dasharray="3 7"/></g>
+  <!-- volume -->
+  <path d="M96 252V142M296 252V142M88 252H304"/>
+  <path d="M92 142H300"/>
+  <!-- toit -->
+  <path d="M74 150L196 62L320 150"/>
+  <path d="M80 146L196 70L314 146" opacity=".45"/>
+  <path d="M60 160L74 150M320 150L334 160" opacity=".5"/>
+  <!-- cheminée -->
+  <path d="M244 98V72H262V110"/>
+  <path d="M240 72H266" />
+  <!-- porte -->
+  <path d="M176 252V196Q196 186 216 196V252"/>
+  <path d="M206 226h4"/>
+  <!-- fenêtres -->
+  <rect x="118" y="172" width="38" height="44" rx="4"/>
+  <path d="M137 172V216M118 194H156" opacity=".5"/>
+  <rect x="236" y="172" width="38" height="44" rx="4"/>
+  <path d="M255 172V216M236 194H274" opacity=".5"/>
+  <circle cx="196" cy="118" r="13"/>
+  <!-- allèges -->
+  <path d="M114 220H160M232 220H278"/>
+  <!-- touche d'accent : isolation de la toiture -->
+  <path d="M86 152L196 76L306 152" stroke="#10C76E" stroke-width="2.4" stroke-dasharray="1 7"/>
+  <!-- végétation discrète -->
+  <path d="M336 252c-8-24 4-46 16-58 10 14 20 36 6 58" opacity=".6"/>
+  <path d="M348 252V214" opacity=".6"/>
+  <path d="M40 252c2-14 12-22 22-22s18 10 18 22" opacity=".45"/>
+</svg>

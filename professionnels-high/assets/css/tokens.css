@@ -1,0 +1,191 @@
+
+
+@font-face {
+  
+  font-family: "SinkinSans";
+  src: local("SinkinSans"), local("Sinkin Sans"), local("SinkinSans-400Regular");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SinkinSans";
+  src: local("SinkinSans Medium"), local("Sinkin Sans Medium"), local("SinkinSans-500Medium");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  
+  --c-ink: #013334;          
+  --c-accent: #10C76E;       
+  --c-bg: #F5F7F7;           
+  --c-white: #FFFFFF;
+
+  
+  --c-ink-2: #4A6A6B;        
+  --c-ink-soft: #B8C9C9;     
+  --c-ink-deep: #00292A;     
+  --c-line: rgba(1, 51, 52, .14);        
+  --c-line-strong: #5B7778;  
+  --c-line-dark: rgba(255, 255, 255, .18);
+  --c-accent-wash: rgba(16, 199, 110, .10);
+  --c-danger: #B3261E;       
+  --c-danger-dark: #FFB4AB;  
+
+  
+  --font: "SinkinSans", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  
+  --fs-xs: .8125rem;                                   
+  --fs-sm: .9375rem;                                   
+  --fs-base: clamp(1rem, .96rem + .18vw, 1.0625rem);   
+  --fs-md: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);   
+  --fs-lg: clamp(1.25rem, 1.12rem + .55vw, 1.5rem);    
+  --fs-xl: clamp(1.5rem, 1.25rem + 1.05vw, 2.125rem);  
+  --fs-2xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);  
+  --fs-3xl: clamp(2.125rem, 1.5rem + 2.7vw, 3.75rem);  
+  --fs-count: clamp(2.75rem, 2rem + 3.2vw, 4.5rem);    
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-base: 1.6;
+  --tracking-title: -.015em;
+  --tracking-caps: .08em;
+
+  
+  --max: 1320px;             
+  --max-etroit: 820px;       
+  --measure: 68ch;           
+  --gutter: clamp(16px, 4.5vw, 56px);  
+  --header-h: 72px;
+
+  
+  --sp-1: .25rem;
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  
+  --r-pill: 999px;           
+  --r-sm: 12px;              
+  --r-md: 20px;              
+  --r-lg: 28px;              
+  --r-xl: 40px;              
+
+  
+  --shadow-1: 0 1px 2px rgba(1, 51, 52, .06), 0 4px 16px rgba(1, 51, 52, .06);
+  --shadow-2: 0 2px 6px rgba(1, 51, 52, .08), 0 18px 48px rgba(1, 51, 52, .14);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .2s;
+  --t-base: .35s;
+  --t-slow: .7s;
+
+  
+  --focus-color: var(--c-ink);
+  --focus-ring: 0 0 0 3px var(--c-white), 0 0 0 6px var(--focus-color);
+
+  
+  --bg: var(--c-white);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-ink-2);
+  --line: var(--c-line);
+  --surface: var(--c-white);      
+  --surface-2: var(--c-bg);       
+  --eyebrow-dot: var(--c-accent);
+  --link: var(--c-ink);
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-white);
+  --btn-bg-hover: var(--c-accent);
+  --btn-fg-hover: var(--c-ink);
+  --dessin-trait: var(--c-ink);
+}
+
+@media (max-width: 1099px) {
+  :root { --header-h: 64px; }
+}
+
+
+@media (min-width: 1920px) {
+  :root {
+    --fs-base: 1.125rem;   
+    --fs-md: 1.375rem;     
+    --fs-lg: 1.625rem;     
+    --fs-xl: 2.375rem;     
+    --fs-2xl: 3.125rem;    
+    --fs-3xl: 4.25rem;     
+    --fs-count: 5rem;
+    --max: 1400px;
+  }
+}
+
+
+.theme-light {
+  --bg: var(--c-white);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-ink-2);
+  --line: var(--c-line);
+  --surface: var(--c-white);
+  --surface-2: var(--c-bg);
+  --focus-color: var(--c-ink);
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-white);
+  --btn-bg-hover: var(--c-accent);
+  --btn-fg-hover: var(--c-ink);
+  --dessin-trait: var(--c-ink);
+}
+.theme-soft {
+  --bg: var(--c-bg);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-ink-2);
+  --line: var(--c-line);
+  --surface: var(--c-white);
+  --surface-2: var(--c-white);
+  --focus-color: var(--c-ink);
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-white);
+  --btn-bg-hover: var(--c-accent);
+  --btn-fg-hover: var(--c-ink);
+  --dessin-trait: var(--c-ink);
+}
+.theme-dark {
+  --bg: var(--c-ink);
+  --fg: var(--c-white);
+  --fg-muted: var(--c-ink-soft);
+  --line: var(--c-line-dark);
+  --surface: rgba(255, 255, 255, .05);
+  --surface-2: rgba(255, 255, 255, .07);
+  --focus-color: var(--c-accent);
+  --focus-ring: 0 0 0 3px var(--c-ink), 0 0 0 6px var(--c-accent);
+  --link: var(--c-white);
+  --btn-bg: var(--c-white);
+  --btn-fg: var(--c-ink);
+  --btn-bg-hover: var(--c-accent);
+  --btn-fg-hover: var(--c-ink);
+  --dessin-trait: var(--c-white);
+}
+.theme-accent {
+  --bg: var(--c-accent);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-ink);        
+  --line: rgba(1, 51, 52, .28);
+  --surface: rgba(255, 255, 255, .22);
+  --surface-2: rgba(255, 255, 255, .3);
+  --eyebrow-dot: var(--c-ink);
+  --focus-color: var(--c-ink);
+  --focus-ring: 0 0 0 3px var(--c-accent), 0 0 0 6px var(--c-ink);
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-white);
+  --btn-bg-hover: var(--c-white);
+  --btn-fg-hover: var(--c-ink);
+  --dessin-trait: var(--c-ink);
+}

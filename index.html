@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bâti Impulse · Quatre sorties à comparer (préversion)</title>
+<style>
+:root { --fond:#FAFAF8; --texte:#1F1F24; --lien:#1D4E89; --bandeau:#1F1F24; --bandeau-texte:#FAFAF8; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--fond); color:var(--texte); font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.preversion { background:var(--bandeau); color:var(--bandeau-texte); text-align:center; padding:.5rem 1rem; font-size:1rem; }
+main { max-width:56rem; margin:0 auto; padding:2rem 1rem 3rem; }
+h1 { font-size:1.5rem; line-height:1.3; margin:0 0 .75rem; text-align:center; }
+p.intro { text-align:center; margin:0 0 2rem; }
+h2 { font-size:1.2rem; margin:2rem 0 .75rem; }
+ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+a.carte { display:block; min-height:44px; border:2px solid var(--texte); border-radius:12px; background:#fff; color:var(--lien); text-decoration:none; padding:1rem 1.25rem; }
+a.carte:hover, a.carte:focus-visible { outline:3px solid var(--lien); outline-offset:3px; }
+a.carte strong { display:block; font-size:1.25rem; }
+a.carte span { color:var(--texte); font-size:1rem; }
+@media (max-width:700px) { ul { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="preversion" role="note">Préversion de travail : textes et dessins provisoires, non validés par le client</div>
+<main>
+  <h1>Bâti Impulse : quatre sorties à comparer</h1>
+  <p class="intro">Même brief, deux niveaux d'effort de l'outil (high et xhigh), sur deux pages. Ouvrir chaque lien, comparer, dire laquelle on garde.</p>
+  <h2>Page d'accueil</h2>
+  <ul>
+    <li><a class="carte" href="accueil-high/index.html"><strong>Accueil, effort high</strong><span>Sortie plus économe</span></a></li>
+    <li><a class="carte" href="accueil-xhigh/index.html"><strong>Accueil, effort xhigh</strong><span>Sortie plus coûteuse</span></a></li>
+  </ul>
+  <h2>Page Professionnels</h2>
+  <ul>
+    <li><a class="carte" href="professionnels-high/professionnels.html"><strong>Professionnels, effort high</strong><span>Sortie plus économe</span></a></li>
+    <li><a class="carte" href="professionnels-xhigh/professionnels.html"><strong>Professionnels, effort xhigh</strong><span>Sortie plus coûteuse</span></a></li>
+  </ul>
+</main>
+</body>
+</html>

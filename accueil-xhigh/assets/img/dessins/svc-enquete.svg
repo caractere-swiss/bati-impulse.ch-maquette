@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#013334" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Croquis d'un dossier de mise à l'enquête avec gabarits de profil sur le terrain">
+  <!-- Dossier de mise à l'enquête : chemise ouverte avec plan de façade et tampon, gabarits de profil plantés sur la parcelle. Trait seul. -->
+  <g opacity=".35"><path d="M20 266H380"/></g>
+  <!-- gabarits de profil sur le terrain -->
+  <path d="M234 266V92M354 266V92"/>
+  <path d="M234 92L294 52L354 92" stroke="#10C76E" stroke-width="2.4"/>
+  <path d="M294 52V266" opacity=".45" stroke-dasharray="4 6"/>
+  <path d="M226 92h16M346 92h16M286 52h16" opacity=".7"/>
+  <path d="M234 160H354" opacity=".35" stroke-dasharray="4 6"/>
+  <!-- chemise de dossier -->
+  <path d="M36 250V112Q36 104 44 104H92l10 12H184Q192 116 192 124V250Q192 258 184 258H44Q36 258 36 250Z"/>
+  <!-- plan de façade posé sur la chemise -->
+  <g transform="rotate(-5 114 186)">
+    <rect x="56" y="128" width="118" height="112" rx="6"/>
+    <path d="M76 222V172L114 146L152 172V222"/>
+    <path d="M90 186h14v14H90zM124 186h14v14h-14z" opacity=".6"/>
+    <path d="M108 222V204h12v18" opacity=".6"/>
+    <path d="M70 222H160" opacity=".5"/>
+    <path d="M70 230H160M70 226v8M160 226v8" opacity=".45"/>
+  </g>
+  <!-- tampon -->
+  <circle cx="160" cy="138" r="18" stroke="#10C76E" stroke-width="2.4"/>
+  <path d="M150 138l7 7 13-14" stroke="#10C76E" stroke-width="2.4"/>
+</svg>

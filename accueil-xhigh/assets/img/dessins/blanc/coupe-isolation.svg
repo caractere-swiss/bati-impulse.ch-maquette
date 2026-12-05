@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Coupe d'un mur avec couche d'isolation">
+  <!-- Coupe d'enveloppe : maçonnerie hachurée, couche d'isolant, crépi. Flèches de chaleur retenue. -->
+  <!-- maçonnerie -->
+  <path d="M120 30V270M180 30V270"/>
+  <g opacity=".45"><path d="M120 60L150 30M120 100L180 40M120 140L180 80M120 180L180 120M120 220L180 160M120 260L180 200M132 270L180 222M172 270L180 262"/></g>
+  <!-- isolant (ondulé) -->
+  <path d="M182 30V270M246 30V270" opacity=".6"/>
+  <path d="M184 40c20 8 40 8 60 0M184 60c20 8 40 8 60 0M184 80c20 8 40 8 60 0M184 100c20 8 40 8 60 0M184 120c20 8 40 8 60 0M184 140c20 8 40 8 60 0M184 160c20 8 40 8 60 0M184 180c20 8 40 8 60 0M184 200c20 8 40 8 60 0M184 220c20 8 40 8 60 0M184 240c20 8 40 8 60 0M184 260c20 8 40 8 60 0" stroke="#10C76E" stroke-width="2"/>
+  <!-- crépi extérieur -->
+  <path d="M252 30V270"/>
+  <path d="M100 270H272" opacity=".5"/>
+  <path d="M100 30H272" opacity=".5" stroke-dasharray="3 6"/>
+  <!-- intérieur / extérieur -->
+  <path d="M40 150c14-10 28 10 42 0" />
+  <path d="M74 142l10 8-10 8"/>
+  <path d="M40 120c14-10 28 10 42 0" opacity=".5"/>
+  <path d="M40 180c14-10 28 10 42 0" opacity=".5"/>
+  <path d="M296 150h56M340 140l12 10-12 10" opacity=".35"/>
+  <!-- cotes -->
+  <path d="M120 286H252" opacity=".5"/>
+  <path d="M120 280v12M182 280v12M252 280v12" opacity=".5"/>
+</svg>

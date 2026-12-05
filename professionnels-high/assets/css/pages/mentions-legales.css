@@ -1,0 +1,12 @@
+
+.ml-texte .fiche > div { margin: 0 !important; }
+
+.ml-maj { margin-top: var(--sp-4); }
+.ml-dessin { max-width: 360px; }
+
+.ml-grille { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, var(--max-etroit)); gap: clamp(2rem, 1rem + 4vw, 5rem); justify-content: center; align-items: start; }
+@media (max-width: 1023px) { .ml-grille { grid-template-columns: minmax(0, 1fr); } }
+
+.ml-texte { max-width: none; }
+.ml-texte h2:first-child { margin-top: 0; }
+.ml-texte .tc { max-width: none; }
