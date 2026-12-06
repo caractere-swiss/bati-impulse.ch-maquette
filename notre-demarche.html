@@ -75,8 +75,9 @@
           </ol>
         </nav>
         <p class="surtitre">De la visite à la réception</p>
-        <h1>Notre démarche, d'un premier relevé à la réception des travaux <span class="marque">[À VALIDER]</span></h1>
-        <p class="chapeau">Six étapes, un seul interlocuteur&nbsp;: elles détaillent les quatre étapes de la page d'accueil. Faites défiler&nbsp;: le bâtiment se dessine et s'éclaire au fil du projet. <span class="marque">[À VALIDER]</span></p>
+        <h1>Notre démarche, d'un premier relevé à la réception des travaux</h1>
+        <p class="chapeau">Six étapes, un seul interlocuteur&nbsp;: elles détaillent les quatre étapes de la page d'accueil. Faites défiler&nbsp;: le bâtiment se dessine et s'éclaire au fil du projet.</p>
+        <p class="demarche__invite"><svg class="demarche__invite-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.5"/><circle class="plein" cx="10" cy="10" r="4"/></svg><span><span class="demarche__invite-tactile">Touchez</span><span class="demarche__invite-souris">Cliquez sur</span> une zone du bâtiment pour aller à l'étape qui la concerne.</span></p>
       </div>
     </section>
 
@@ -84,36 +85,69 @@
       <div class="wrap">
         <div class="section__tete">
           <p class="surtitre">Le fil d'un projet</p>
-          <h2 id="demarche-titre">Chaque étape, dans l'ordre <span class="marque">[À VALIDER]</span></h2>
+          <h2 id="demarche-titre">Chaque étape, dans l'ordre</h2>
         </div>
         <div class="demarche__grille">
           <figure class="demarche__scene" data-etape="1">
-            <svg class="dessin demarche-svg" viewBox="0 0 560 470" focusable="false" aria-hidden="true">
-            <g class="base leger"><path d="M24 430H536"/><path d="M80 430V352"/><path d="M80 360C54 360 44 338 52 320C42 300 58 278 80 282C98 270 120 286 114 306C126 324 112 352 80 352"/></g>
-            <g class="zone-toit"><path d="M124 152L280 68L436 152"/><path d="M140 143V150M420 143V150"/><path d="M318 88V64H340V100"/></g>
-            <g class="zone-enveloppe"><path d="M140 150V430H420V150"/></g>
-            <g class="base leger"><path d="M140 222H420M140 292H420M140 362H420"/></g>
-            <g class="zone-fenetres">
-              <rect x="164" y="170" width="34" height="38" rx="5"/><rect x="226" y="170" width="34" height="38" rx="5"/><rect x="300" y="170" width="34" height="38" rx="5"/><rect x="362" y="170" width="34" height="38" rx="5"/>
-              <rect x="164" y="240" width="34" height="38" rx="5"/><rect x="226" y="240" width="34" height="38" rx="5"/><rect x="300" y="240" width="34" height="38" rx="5"/><rect x="362" y="240" width="34" height="38" rx="5"/>
-              <rect x="164" y="310" width="34" height="38" rx="5"/><rect x="226" y="310" width="34" height="38" rx="5"/><rect x="300" y="310" width="34" height="38" rx="5"/><rect x="362" y="310" width="34" height="38" rx="5"/>
-            </g>
-            <g class="base"><path d="M258 430V388Q280 376 302 388V430"/><rect x="164" y="380" width="54" height="34" rx="5"/><rect x="342" y="380" width="54" height="34" rx="5"/></g>
-            <g class="zone-sous-sol"><rect x="156" y="436" width="104" height="26" rx="4"/><text x="208" y="453" text-anchor="middle" class="demarche-lib">Sous-sol</text></g>
-            <g class="zone-chaufferie"><rect x="300" y="436" width="104" height="26" rx="4"/><circle cx="318" cy="449" r="6"/><text x="364" y="454" text-anchor="middle" class="demarche-lib">Chaufferie</text></g>
+            <svg class="dessin demarche-svg" viewBox="0 14 560 498" focusable="false" role="group" aria-label="Zones du bâtiment">
+            <g class="base leger" aria-hidden="true"><path d="M24 430H536"/><path d="M80 430V352"/><path d="M80 360C54 360 44 338 52 320C42 300 58 278 80 282C98 270 120 286 114 306C126 324 112 352 80 352"/></g>
+            <a class="zone zone-toit" href="#etape-3" data-etape="3" aria-label="Toit, vers l'étape 3, Étude et variantes">
+              <path class="zone__cible" d="M108 154L280 52L452 154ZM140 62H204V104H140Z"/>
+              <g class="zone__trait"><path d="M124 152L280 68L436 152"/><path d="M140 143V150M420 143V150"/><path d="M318 88V64H340V100"/></g>
+              <g class="zone__accent"><path d="M124 152L280 68L436 152" pathLength="1"/><path d="M318 88V64H340V100" pathLength="1"/></g>
+              <path class="zone__rappel" d="M194 92L211 103"/>
+              <text x="190" y="82" text-anchor="end" class="demarche-lib">Toit</text>
+              <path class="zone__focus" d="M108 154L280 52L452 154Z"/>
+            </a>
+            <a class="zone zone-enveloppe" href="#etape-2" data-etape="2" aria-label="Enveloppe, vers l'étape 2, Analyse et certificat">
+              <path class="zone__cible" d="M128 154H432V430H128ZM0 196H128V278H0Z"/>
+              <path class="zone__pose" d="M140 150V430H420V150"/>
+              <g class="zone__trait"><path d="M140 150V430H420V150"/></g>
+              <path class="zone__rappel" d="M122 232H139"/>
+              <text x="118" y="232" text-anchor="end" class="demarche-lib">Enveloppe</text>
+              <rect class="zone__focus" x="130" y="156" width="300" height="278" rx="8"/>
+            </a>
+            <g class="base leger" aria-hidden="true"><path d="M140 222H420M140 292H420M140 362H420"/></g>
+            <a class="zone zone-fenetres" href="#etape-3" data-etape="3" aria-label="Fenêtres, vers l'étape 3, Étude et variantes">
+              <g class="zone__cible"><rect x="158" y="164" width="46" height="50"/><rect x="220" y="164" width="46" height="50"/><rect x="294" y="164" width="46" height="50"/><rect x="356" y="164" width="46" height="50"/><rect x="158" y="234" width="46" height="50"/><rect x="220" y="234" width="46" height="50"/><rect x="294" y="234" width="46" height="50"/><rect x="356" y="234" width="46" height="50"/><rect x="158" y="304" width="46" height="50"/><rect x="220" y="304" width="46" height="50"/><rect x="294" y="304" width="46" height="50"/><rect x="356" y="304" width="46" height="50"/><rect x="428" y="222" width="132" height="84"/></g>
+              <g class="zone__trait">
+                <rect x="164" y="170" width="34" height="38" rx="5"/><rect x="226" y="170" width="34" height="38" rx="5"/><rect x="300" y="170" width="34" height="38" rx="5"/><rect x="362" y="170" width="34" height="38" rx="5"/>
+                <rect x="164" y="240" width="34" height="38" rx="5"/><rect x="226" y="240" width="34" height="38" rx="5"/><rect x="300" y="240" width="34" height="38" rx="5"/><rect x="362" y="240" width="34" height="38" rx="5"/>
+                <rect x="164" y="310" width="34" height="38" rx="5"/><rect x="226" y="310" width="34" height="38" rx="5"/><rect x="300" y="310" width="34" height="38" rx="5"/><rect x="362" y="310" width="34" height="38" rx="5"/>
+              </g>
+              <path class="zone__rappel" d="M400 259H434"/>
+              <text x="440" y="259" class="demarche-lib">Fenêtres</text>
+              <rect class="zone__focus" x="154" y="162" width="252" height="194" rx="8"/>
+            </a>
+            <g class="base" aria-hidden="true"><path d="M258 430V388Q280 376 302 388V430"/><rect x="164" y="380" width="54" height="34" rx="5"/><rect x="342" y="380" width="54" height="34" rx="5"/></g>
+            <a class="zone zone-sous-sol" href="#etape-5" data-etape="5" aria-label="Sous-sol, vers l'étape 5, Chantier">
+              <rect class="zone__cible" x="120" y="428" width="156" height="84"/>
+              <g class="zone__trait"><rect x="124" y="440" width="148" height="44" rx="6"/></g>
+              <text x="198" y="462" text-anchor="middle" class="demarche-lib">Sous-sol</text>
+              <rect class="zone__focus" x="120" y="436" width="156" height="52" rx="9"/>
+            </a>
+            <a class="zone zone-chaufferie" href="#etape-5" data-etape="5" aria-label="Chaufferie, vers l'étape 5, Chantier">
+              <rect class="zone__cible" x="284" y="428" width="156" height="84"/>
+              <g class="zone__trait"><rect x="288" y="440" width="148" height="44" rx="6"/></g>
+              <circle class="zone__onde" cx="302" cy="462" r="6"/>
+              <circle class="zone__coeur" cx="302" cy="462" r="6"/>
+              <text x="374" y="462" text-anchor="middle" class="demarche-lib">Chaufferie</text>
+              <rect class="zone__focus" x="284" y="436" width="156" height="52" rx="9"/>
+            </a>
+            <g class="demarche-svg__calques" aria-hidden="true">
             <path class="lumiere" d="M140 150V430H420V150L280 80Z"/>
-            <g class="e-loupe"><circle cx="352" cy="196" r="34" pathLength="1"/><path d="M376 220L408 252" pathLength="1"/></g>
-            <g class="e-mesure"><path d="M140 128H420M140 120V136M420 120V136" pathLength="1"/><path d="M458 150V430M450 150H466M450 430H466" pathLength="1"/></g>
+            <g class="e-mesure"><path d="M140 128H420M140 120V136M420 120V136" pathLength="1"/><path d="M548 150V430M540 150H556M540 430H556" pathLength="1"/></g>
             <g class="e-variantes"><path d="M120 142L280 58L440 142" pathLength="1"/><rect x="158" y="164" width="46" height="50" rx="7" pathLength="1"/><rect x="294" y="164" width="46" height="50" rx="7" pathLength="1"/></g>
             <g class="e-dossier"><path d="M24 24H92V112H24Z" pathLength="1"/><path d="M36 46H80M36 62H80M36 78H62" pathLength="1"/><circle cx="74" cy="96" r="10" pathLength="1"/></g>
-            <g class="e-chantier"><path d="M124 150V436M436 150V436M124 222H436M124 292H436M124 362H436" pathLength="1"/><path d="M124 436L180 362L236 292L292 222" pathLength="1"/></g>
+            <g class="e-chantier"><path d="M152 150V430M408 150V430" pathLength="1"/><path d="M152 222H408M152 292H408M152 362H408" pathLength="1"/></g>
+            </g>
           </svg>
             <ol class="demarche__points" aria-label="Les six étapes"><li><a href="#etape-1" aria-label="Aller à l'étape 1"></a></li><li><a href="#etape-2" aria-label="Aller à l'étape 2"></a></li><li><a href="#etape-3" aria-label="Aller à l'étape 3"></a></li><li><a href="#etape-4" aria-label="Aller à l'étape 4"></a></li><li><a href="#etape-5" aria-label="Aller à l'étape 5"></a></li><li><a href="#etape-6" aria-label="Aller à l'étape 6"></a></li></ol>
           </figure>
           <ol class="demarche__etapes">
         <li class="demarche__etape" id="etape-1" data-etape="1">
           <p class="demarche__num" aria-hidden="true">01</p>
-          <h3 class="demarche__titre">Visite et relevé <span class="marque">[À VALIDER]</span></h3>
+          <h3 class="demarche__titre">Visite et relevé</h3>
           <div class="tc" data-mots="60">
             <p class="tc__marque">[TEXTE CLIENT]</p>
             <p class="tc__intention">À fournir&nbsp;: ce que tu fais chez le client à la première visite, et ce que le client prépare.</p>
@@ -122,7 +156,7 @@
         </li>
         <li class="demarche__etape" id="etape-2" data-etape="2">
           <p class="demarche__num" aria-hidden="true">02</p>
-          <h3 class="demarche__titre">Analyse et certificat <span class="marque">[À VALIDER]</span></h3>
+          <h3 class="demarche__titre">Analyse et certificat</h3>
           <div class="tc" data-mots="60">
             <p class="tc__marque">[TEXTE CLIENT]</p>
             <p class="tc__intention">À fournir&nbsp;: ce que tu analyses, ce que le client reçoit (certificat, rapport).</p>
@@ -131,7 +165,7 @@
         </li>
         <li class="demarche__etape" id="etape-3" data-etape="3">
           <p class="demarche__num" aria-hidden="true">03</p>
-          <h3 class="demarche__titre">Étude et variantes <span class="marque">[À VALIDER]</span></h3>
+          <h3 class="demarche__titre">Étude et variantes</h3>
           <div class="tc" data-mots="60">
             <p class="tc__marque">[TEXTE CLIENT]</p>
             <p class="tc__intention">À fournir&nbsp;: comment tu compares les travaux possibles et les présentes au client.</p>
@@ -140,7 +174,7 @@
         </li>
         <li class="demarche__etape" id="etape-4" data-etape="4">
           <p class="demarche__num" aria-hidden="true">04</p>
-          <h3 class="demarche__titre">Enquête, autorisations et subventions <span class="marque">[À VALIDER]</span></h3>
+          <h3 class="demarche__titre">Enquête, autorisations et subventions</h3>
           <div class="tc" data-mots="60">
             <p class="tc__marque">[TEXTE CLIENT]</p>
             <p class="tc__intention">À fournir&nbsp;: les démarches que tu prends en charge (mise à l'enquête, aides).</p>
@@ -149,7 +183,7 @@
         </li>
         <li class="demarche__etape" id="etape-5" data-etape="5">
           <p class="demarche__num" aria-hidden="true">05</p>
-          <h3 class="demarche__titre">Chantier <span class="marque">[À VALIDER]</span></h3>
+          <h3 class="demarche__titre">Chantier</h3>
           <div class="tc" data-mots="60">
             <p class="tc__marque">[TEXTE CLIENT]</p>
             <p class="tc__intention">À fournir&nbsp;: comment tu conduis le chantier, y compris sous-sol et chaufferie.</p>
@@ -158,7 +192,7 @@
         </li>
         <li class="demarche__etape" id="etape-6" data-etape="6">
           <p class="demarche__num" aria-hidden="true">06</p>
-          <h3 class="demarche__titre">Réception et suivi <span class="marque">[À VALIDER]</span></h3>
+          <h3 class="demarche__titre">Réception et suivi</h3>
           <div class="tc" data-mots="60">
             <p class="tc__marque">[TEXTE CLIENT]</p>
             <p class="tc__intention">À fournir&nbsp;: ce qui se passe à la réception, puis ce que tu suis après.</p>
@@ -174,7 +208,7 @@
     <section class="section section--serre theme-soft" aria-labelledby="offre-titre">
       <div class="wrap">
         <div class="section__tete">
-          <h2 id="offre-titre">Un bâtiment à rénover ?</h2>
+          <h2 id="offre-titre">Un bâtiment à rénover&nbsp;?</h2>
           <p class="chapeau">Parlons de votre projet, de la première visite à la réception.</p>
         </div>
         <p><a class="btn btn--primary" href="contact.html">Demander une offre</a></p>
@@ -194,7 +228,7 @@
           <h2 class="pied__titre">Contact</h2>
           <address>
             Bâti Impulse Sàrl<br>
-            Rue des Platanes 1 <span class="marque">[À VALIDER]</span><br>
+            Rue des Platanes 1<br>
             1950 Sion<br>
             <a href="tel:+41275654442">+41 27 565 44 42</a><br>
             <a href="mailto:info@bati-impulse.ch">info@bati-impulse.ch</a><br>
