@@ -1,28 +1,10 @@
-/* ==========================================================================
-   Bâti Impulse · surcouche de commande CECB (D4 : accessible depuis toute page)
-   Injectée sur toute page qui charge ce script (defer).
 
-   CONTRAT
-   - Ouverture : tout élément [data-commande-cecb] (bouton ou lien), ou l'ancre
-     #commande dans l'adresse (lien direct, aussi au chargement).
-     Présélection facultative : data-commande-cecb="cecb" | "cecb-plus" |
-     "actualisation" | "chauffez-renouvelable".
-   - <dialog> + showModal() : le reste de la page est inerte, Échap ferme,
-     bouton Fermer, clic sur le fond ferme, le focus revient au déclencheur.
-   - 4 étapes : 1 certificat, 2 bâtiment, 3 coordonnées (+ case anti-robot),
-     4 récapitulatif. Indicateur d'étape avec aria-current="step".
-   - Aucun envoi réel : c'est une maquette.
-   - Aucun tarif : marque [TARIF À METTRE À JOUR PAR LE CLIENT] (D5).
-   API : window.CommandeCECB.ouvrir(type?) / .fermer()
-   ========================================================================== */
 (function () {
   "use strict";
 
   var doc = document;
   var TARIF = "[TARIF À METTRE À JOUR PAR LE CLIENT]";
 
-  /* Libellés des certificats : noms attestés (tunnel actuel, maquette 2608).
-     Descriptions reprises de la maquette du 26.08, à valider par Frédéric. */
   var CERTIFICATS = [
     { id: "cecb", nom: "CECB", desc: "État des lieux de l'enveloppe et des installations, classe énergétique de A à G." },
     { id: "cecb-plus", nom: "CECB Plus", desc: "Le certificat, complété d'un rapport de conseil avec des variantes de rénovation." },
@@ -43,8 +25,8 @@
   ];
   var PLANS = [
     ["oui", "Oui, j'ai des plans détaillés du bâtiment à remettre"],
-    ["non", "Non, je n'ai aucun plan : Bâti Impulse réalise les relevés nécessaires"],
-    ["doute", "J'ai un doute : mes plans sont peut-être incomplets"]
+    ["non", "Non, je n'ai aucun plan : Bâti Impulse réalise les relevés nécessaires"],
+    ["doute", "J'ai un doute : mes plans sont peut-être incomplets"]
   ];
   var RAISONS = [
     "Une vente immobilière",
@@ -99,13 +81,13 @@
       '</ol>' +
       '<form class="cmd__form form" novalidate>' +
         '<div class="cmd__corps">' +
-          '<p class="cmd__maquette" id="cmd-maquette">Maquette de démonstration : aucune donnée n\'est envoyée ni enregistrée.</p>' +
+          '<p class="cmd__maquette" id="cmd-maquette">Maquette de démonstration : aucune donnée n\'est envoyée ni enregistrée.</p>' +
           '<div class="cmd__alerte" role="alert" aria-live="assertive"></div>' +
 
           /* Étape 1 */
           '<section class="cmd__etape" data-etape="0" aria-labelledby="cmd-e1">' +
             '<h3 class="cmd__etape-titre" id="cmd-e1" tabindex="-1">Quel certificat vous faut-il ?</h3>' +
-            '<p class="cmd__intro">En cas de doute, choisissez le CECB : nous vous dirons s\'il faut compléter.</p>' +
+            '<p class="cmd__intro">En cas de doute, choisissez le CECB : nous vous dirons s\'il faut compléter.</p>' +
             '<fieldset class="choix-groupe" aria-describedby="cmd-err-certificat">' +
               '<legend class="sr-only">Type de certificat</legend>' +
               optionsCert +
@@ -116,7 +98,7 @@
           /* Étape 2 */
           '<section class="cmd__etape" data-etape="1" aria-labelledby="cmd-e2" hidden>' +
             '<h3 class="cmd__etape-titre" id="cmd-e2" tabindex="-1">Le bâtiment</h3>' +
-            '<p class="cmd__intro">Quelques informations suffisent : nous complétons lors de la visite.</p>' +
+            '<p class="cmd__intro">Quelques informations suffisent : nous complétons lors de la visite.</p>' +
             '<div class="champ">' +
               '<label class="champ__label" for="cmd-type">Type de bâtiment</label>' +
               '<select id="cmd-type" name="type" required aria-describedby="cmd-err-type">' + optionsType + '</select>' +
@@ -178,7 +160,7 @@
             '</fieldset>' +
             '<div class="champ">' +
               '<label class="champ__label" for="cmd-nom">Nom et prénom</label>' +
-              '<input type="text" id="cmd-nom" name="nom" autocomplete="name" required aria-describedby="cmd-err-nom">' +
+              '<input type="text" id="cmd-nom" name="nom" autocomplete="name" maxlength="100" required aria-describedby="cmd-err-nom">' +
               '<p class="champ__erreur" id="cmd-err-nom"></p>' +
             '</div>' +
             '<div class="form__ligne">' +
@@ -203,7 +185,6 @@
               '<span class="choix__titre">Je confirme être une personne et non un robot</span>' +
             '</label>' +
             '<p class="champ__erreur" id="cmd-err-robot"></p>' +
-            '<p class="note-interne">Case anti-robot demandée le 28.08 (D5). En production : vérification côté serveur et service sans pistage à choisir (décision Ilias).</p>' +
           '</section>' +
 
           /* Étape 4 */
@@ -223,7 +204,7 @@
           '<section class="cmd__etape cmd__succes" data-etape="4" aria-labelledby="cmd-e5" hidden>' +
             '<span class="badge badge--accent">Maquette</span>' +
             '<h3 class="cmd__etape-titre" id="cmd-e5" tabindex="-1">Demande prête, aucun envoi effectué</h3>' +
-            '<p>Ceci est une maquette : la demande n\'a été ni envoyée ni enregistrée. Dans le site final, elle arrivera par courriel à Bâti Impulse.</p>' +
+            '<p>Ceci est une maquette : la demande n\'a été ni envoyée ni enregistrée. Dans le site final, elle arrivera par courriel à Bâti Impulse.</p>' +
             '<div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">Message de remerciement et rappel du délai de réponse. · environ 25 mots</p></div>' +
           '</section>' +
         '</div>' +
@@ -338,14 +319,14 @@
       var sv = v("#cmd-subv"), pl = v("#cmd-plans");
       if (!sv.value) erreurs.push([sv, "Indiquez si vous souhaitez une demande de subvention."]);
       if (!pl.value) erreurs.push([pl, "Indiquez si vous avez des plans du bâtiment."]);
-      if (an.value.trim() && !/^[0-9]{4}$/.test(an.value.trim())) erreurs.push([an, "L'année s'écrit avec quatre chiffres."]);
-      if (surf.value.trim() && !/^[0-9\s'’.,]+$/.test(surf.value.trim())) erreurs.push([surf, "Indiquez la surface en chiffres."]);
+      if (an.value.trim() && (!/^[0-9]{4}$/.test(an.value.trim()) || +an.value.trim() < 1500 || +an.value.trim() > new Date().getFullYear())) erreurs.push([an, "L'année s'écrit avec quatre chiffres, entre 1500 et l'année en cours."]);
+      if (surf.value.trim() && (!/^[0-9\s'’.,]+$/.test(surf.value.trim()) || !(parseFloat(surf.value.replace(/[\s'’]/g, "").replace(",", ".")) > 0))) erreurs.push([surf, "Indiquez la surface en chiffres, supérieure à zéro."]);
     }
     if (n === 2) {
       var nom = v("#cmd-nom"), mail = v("#cmd-courriel"), robot = v("#cmd-robot");
       if (!nom.value.trim()) erreurs.push([nom, "Indiquez votre nom et votre prénom."]);
       if (!mail.value.trim()) erreurs.push([mail, "Indiquez votre adresse électronique."]);
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) erreurs.push([mail, "L'adresse électronique semble incomplète, par exemple il manque le @ ou le domaine."]);
+      else if (!/^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(mail.value.trim())) erreurs.push([mail, "L'adresse électronique semble incomplète, par exemple il manque le @ ou le domaine."]);
       if (!robot.checked) erreurs.push([robot, "Cochez la case pour confirmer que vous n'êtes pas un robot."]);
     }
     Array.prototype.slice.call(s.querySelectorAll("input, select, textarea")).forEach(effacerErreur);
@@ -386,7 +367,6 @@
   }
 
   function envoyerFactice() {
-    // Maquette : aucun envoi. Le pot de miel serait contrôlé ici côté serveur.
     termine = true;
     aller(4);
   }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Accueil · Bâti Impulse, Sion</title>
-  <meta name="description" content="Conseil, optimisation et rénovation énergétique du bâtiment à Sion : CECB / CECB Plus, justificatif thermique, pilotage de travaux.">
+  <meta name="description" content="Conseil, optimisation et rénovation énergétique du bâtiment à Sion : CECB / CECB Plus, justificatif thermique, pilotage de travaux.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#013334">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
   <script src="assets/js/pages/accueil.js" defer></script>
 </head>
 <body>
-  <div class="bandeau-previsualisation" role="note" style="background:#0b3d2e;color:#fff;text-align:center;padding:.5rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif">Préversion de travail : textes et dessins provisoires, non validés par le client.</div>
+  <div class="bandeau-previsualisation" role="note">Préversion de travail&nbsp;: textes et dessins provisoires, non validés par le client.</div>
 <div class="evitement">
     <a href="#contenu">Aller au contenu</a>
     <a href="#pied">Aller au pied de page</a>
@@ -27,7 +27,7 @@
 
   <header class="entete">
     <div class="wrap entete__in">
-      <a class="entete__logo" href="index.html">
+      <a class="entete__logo" href="index.html" aria-current="page">
         <img src="assets/img/bati-impulse-logo.svg" alt="Bâti Impulse, accueil" width="252" height="108">
       </a>
 
@@ -63,10 +63,8 @@
     </div>
   </header>
 
-  <!-- ==================== CONTENU PROPRE À LA PAGE ==================== -->
   <main id="contenu" class="crans accueil" tabindex="-1">
 
-    <!-- 1. Héros allégé (D3) : une accroche, une ligne, deux actions, un dessin au trait -->
     <section class="section section--plein theme-dark accueil-hero" aria-labelledby="accueil-titre">
       <div class="wrap accueil-hero__grille">
         <div class="accueil-hero__texte">
@@ -81,36 +79,35 @@
 
         <div class="accueil-hero__dessin" data-hero-dessin>
           <svg class="dessin hero-svg" viewBox="0 0 560 470" aria-hidden="true" focusable="false">
-            <!-- Croquis d'architecte : immeuble d'habitation de trois étages sur rez, toit à deux pans. Trait seul, sans couleur de détail (D3). -->
-            <!-- sol et lignes de construction qui dépassent -->
+
             <g class="trace t0 leger">
               <path pathLength="1" d="M24 430H536"/>
               <path class="sans-trace" d="M48 442H512" stroke-dasharray="3 8"/>
               <path pathLength="1" d="M118 150H462"/>
               <path pathLength="1" d="M140 444V136M420 444V136"/>
             </g>
-            <!-- immeuble voisin et arbre, en retrait -->
+            
             <g class="trace t1 leger">
               <path pathLength="1" d="M420 250H506V430"/>
               <path pathLength="1" d="M440 272h22M440 306h22M440 340h22M440 374h22M478 272h14M478 306h14M478 340h14M478 374h14"/>
               <path pathLength="1" d="M80 430V352"/>
               <path pathLength="1" d="M80 360C54 360 44 338 52 320C42 300 58 278 80 282C98 270 120 286 114 306C126 324 112 352 80 352"/>
             </g>
-            <!-- toiture -->
+            
             <g class="trace t2 zone-toit">
               <path pathLength="1" d="M124 152L280 68L436 152"/>
               <path pathLength="1" d="M140 143V150M420 143V150"/>
               <path pathLength="1" d="M318 88V64H340V100"/>
             </g>
-            <!-- corps du bâtiment : l'enveloppe -->
+            
             <g class="trace t3 zone-enveloppe">
               <path pathLength="1" d="M140 150V430H420V150"/>
             </g>
-            <!-- niveaux -->
+            
             <g class="trace t3 leger">
               <path pathLength="1" d="M140 222H420M140 292H420M140 362H420"/>
             </g>
-            <!-- fenêtres, 3 étages x 4 travées -->
+            
             <g class="trace t4 zone-fenetres">
               <rect pathLength="1" x="164" y="170" width="34" height="38" rx="5"/>
               <rect pathLength="1" x="226" y="170" width="34" height="38" rx="5"/>
@@ -125,25 +122,23 @@
               <rect pathLength="1" x="300" y="310" width="34" height="38" rx="5"/>
               <rect pathLength="1" x="362" y="310" width="34" height="38" rx="5"/>
             </g>
-            <!-- balcons, rez, entrée -->
+            
             <g class="trace t5">
               <path pathLength="1" d="M218 212H268M292 282H342M218 352H268" class="leger"/>
               <path pathLength="1" d="M258 430V388Q280 376 302 388V430"/>
               <rect pathLength="1" x="164" y="380" width="54" height="34" rx="5"/>
               <rect pathLength="1" x="342" y="380" width="54" height="34" rx="5"/>
             </g>
-            <!-- socle, fondation : le chantier -->
+            
             <g class="trace t5 zone-socle leger">
               <path pathLength="1" d="M132 430V450H428V430"/>
             </g>
-            <!-- touche d'accent : le contour de l'enveloppe, en pointillé -->
+            
             <g class="trace t6 acc hero-enveloppe">
               <path d="M128 438V156L280 74L432 156V438" stroke-width="2.4"/>
             </g>
           </svg>
 
-          <!-- Zones du dessin : dessin animé discret, sans bloc de texte (D3, D12 de l'inventaire).
-               Libellé visible au survol et au focus seulement ; les mêmes liens existent plus bas. -->
           <ul class="hero-zones" aria-label="Les prestations, sur le dessin">
             <li class="hero-zone" style="--x: 50%; --y: 6%;"><a href="cecb.html" data-zone="tout"><span class="hero-zone__num" aria-hidden="true">1</span><span class="hero-zone__lib">CECB / CECB Plus</span></a></li>
             <li class="hero-zone" style="--x: 21%; --y: 52%;"><a href="justificatif-thermique.html" data-zone="enveloppe"><span class="hero-zone__num" aria-hidden="true">2</span><span class="hero-zone__lib">Justificatif thermique</span></a></li>
@@ -154,7 +149,6 @@
       </div>
     </section>
 
-    <!-- 2. Deux parcours (D2) -->
     <section class="section theme-soft" id="parcours" aria-labelledby="parcours-titre">
       <div class="wrap">
         <div class="section__tete">
@@ -167,7 +161,7 @@
             <p class="surtitre mb-0">Villas et propriétaires</p>
             <h3 class="card__titre"><a class="card__lien" href="particuliers.html">Particuliers</a></h3>
             <p class="card__texte provisoire"><span class="provisoire__marque">Provisoire</span> Vous voulez savoir où en est votre maison ou votre appartement, puis quoi faire ensuite.</p>
-            <div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">À qui s'adresse ce parcours : le propriétaire d'une villa ou d'un appartement qui veut savoir où en est son bâtiment, sans jargon. · environ 25 mots</p></div>
+            <div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">À qui s'adresse ce parcours&nbsp;: le propriétaire d'une villa ou d'un appartement qui veut savoir où en est son bâtiment, sans jargon. · environ 25 mots</p></div>
             <p class="card__pied"><span class="lien-fleche">Parcours particuliers</span></p>
           </article>
           <article class="card card--lien card--negatif accueil-parcours reveal" data-delai="1">
@@ -175,14 +169,13 @@
             <p class="surtitre mb-0">Régies, PPE, copropriétés, architectes</p>
             <h3 class="card__titre"><a class="card__lien" href="professionnels.html">Professionnels</a></h3>
             <p class="card__texte provisoire"><span class="provisoire__marque">Provisoire</span> Vous gérez des immeubles et devez planifier, informer et décider à plusieurs.</p>
-            <div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">À qui s'adresse ce parcours : régies, PPE et architectes qui gèrent des immeubles et doivent planifier, informer, décider à plusieurs. · environ 25 mots</p></div>
+            <div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">À qui s'adresse ce parcours&nbsp;: régies, PPE et architectes qui gèrent des immeubles et doivent planifier, informer, décider à plusieurs. · environ 25 mots</p></div>
             <p class="card__pied"><span class="lien-fleche">Parcours professionnels</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. Quatre étapes, un seul interlocuteur (D4) -->
     <section class="section theme-light" id="etapes" aria-labelledby="etapes-titre">
       <div class="wrap">
         <div class="accueil-etapes__tete">
@@ -192,7 +185,7 @@
           </div>
           <div class="tc mt-4">
             <p class="tc__marque">[TEXTE CLIENT]</p>
-            <p class="tc__intention">Ce que le propriétaire n'a plus à coordonner : les entreprises, les demandes de subventions, les échéances. Il valide, Bâti Impulse s'occupe du reste. Puis, pour chacune des 4 étapes, une phrase « nous faisons / vous faites » (relevé et accès au bâtiment ; variantes et choix ; subventions, offres et commandes ; chantier et suivi). Ton factuel, sans argument commercial.</p>
+            <p class="tc__intention">Ce que le propriétaire n'a plus à coordonner&nbsp;: les entreprises, les demandes de subventions, les échéances. Il valide, Bâti Impulse s'occupe du reste. Puis, pour chacune des 4 étapes, une phrase « nous faisons / vous faites » (relevé et accès au bâtiment ; variantes et choix ; subventions, offres et commandes ; chantier et suivi). Ton factuel, sans argument commercial.</p>
             <p class="tc__cible">Environ 100 mots, dont une phrase par étape</p>
           </div>
         </div>
@@ -210,12 +203,11 @@
             <h3 class="steps__titre">Chantier et réception</h3>
           </li>
         </ol>
-        <p class="mt-5"><a class="lien-fleche" href="notre-demarche.html">Suivre un projet de la visite à la réception, en six étapes</a></p>
+        <p class="mt-5"><a class="lien-fleche" href="notre-demarche.html">Voir le détail, de la visite à la réception, en six étapes</a></p>
         
       </div>
     </section>
 
-    <!-- 4. Les prestations : cartes arrondies vers les pages de service -->
     <section class="section theme-soft" id="prestations" aria-labelledby="prestations-titre">
       <div class="wrap">
         <div class="section__tete section__tete--ligne">
@@ -256,7 +248,6 @@
       </div>
     </section>
 
-    <!-- 5. Chiffres qui montent au défilement : faits de structure seulement -->
     <section class="section section--serre theme-accent" id="reperes" aria-labelledby="reperes-titre">
       <div class="wrap">
         <div class="section__tete">
@@ -266,7 +257,7 @@
         <div class="counts accueil-counts">
           <p class="count"><span class="count__num" data-count="4">4</span><span class="count__label">prestations</span></p>
           <p class="count"><span class="count__num" data-count="4">4</span><span class="count__label">étapes</span></p>
-          <p class="count"><span class="count__num" data-count="3">3</span><span class="count__label">certifications et programmes : CECB, MINERGIE, Chauffez renouvelable</span></p>
+          <p class="count"><span class="count__num" data-count="3">3</span><span class="count__label">certifications et programmes&nbsp;: CECB, MINERGIE, Chauffez renouvelable</span></p>
           <p class="count count--marque"><span class="count__num"><span class="marque">[CHIFFRE CLIENT]</span></span><span class="count__label">certificats CECB établis depuis l'ouverture</span></p>
           <p class="count count--marque"><span class="count__num"><span class="marque">[CHIFFRE CLIENT]</span></span><span class="count__label">chantiers suivis</span></p>
         </div>
@@ -274,7 +265,6 @@
       </div>
     </section>
 
-    <!-- 6. Étude de cas : STRUCTURE à remplir (remplace l'exemple inventé de la maquette) -->
     <section class="section theme-dark" id="cas" aria-labelledby="cas-titre">
       <div class="wrap">
         <div class="section__tete section__tete--ligne">
@@ -301,7 +291,7 @@
               <p class="accueil-cas__etiquette">Avant</p>
               <div class="tc tc--court">
                 <p class="tc__marque">[TEXTE CLIENT]</p>
-                <p class="tc__intention">La situation de départ : l'état du bâtiment, la question du propriétaire ou de la régie, ce qui le faisait hésiter.</p>
+                <p class="tc__intention">La situation de départ&nbsp;: l'état du bâtiment, la question du propriétaire ou de la régie, ce qui le faisait hésiter.</p>
                 <p class="tc__cible">Environ 40 mots</p>
               </div>
             </li>
@@ -309,7 +299,7 @@
               <p class="accueil-cas__etiquette">Pendant</p>
               <div class="tc tc--court">
                 <p class="tc__marque">[TEXTE CLIENT]</p>
-                <p class="tc__intention">Ce qui a été fait, étape par étape : relevé, variantes, subventions, chantier. Vulgarisé, côté enveloppe et confort, sans graphique.</p>
+                <p class="tc__intention">Ce qui a été fait, étape par étape&nbsp;: relevé, variantes, subventions, chantier. Vulgarisé, côté enveloppe et confort, sans graphique.</p>
                 <p class="tc__cible">Environ 80 mots</p>
               </div>
             </li>
@@ -317,7 +307,7 @@
               <p class="accueil-cas__etiquette">Après</p>
               <div class="tc tc--court">
                 <p class="tc__marque">[TEXTE CLIENT]</p>
-                <p class="tc__intention">Le résultat, dit simplement : ce qui a changé pour les occupants et pour la valeur du bien.</p>
+                <p class="tc__intention">Le résultat, dit simplement&nbsp;: ce qui a changé pour les occupants et pour la valeur du bien.</p>
                 <p class="tc__cible">Environ 40 mots</p>
               </div>
             </li>
@@ -326,7 +316,6 @@
       </div>
     </section>
 
-    <!-- 7. Approche, philosophie -->
     <section class="section theme-light" id="approche" aria-labelledby="approche-titre">
       <div class="wrap">
         <div class="duo duo--texte-large">
@@ -344,7 +333,7 @@
           <article class="card card--plein reveal">
             <span class="card__numero" aria-hidden="true">1</span>
             <h3 class="card__titre">Pas de dossier à répéter</h3>
-            <div class="repris"><p>Avec Bati Impulse, profitez d’un accompagnement personnalisé par un interlocuteur unique.</p></div>
+            <div class="repris"><p>Avec Bâti Impulse, profitez d’un accompagnement personnalisé par un interlocuteur unique.</p></div>
           </article>
           <article class="card card--plein reveal" data-delai="1">
             <span class="card__numero" aria-hidden="true">2</span>
@@ -354,13 +343,12 @@
           <article class="card card--plein reveal" data-delai="2">
             <span class="card__numero" aria-hidden="true">3</span>
             <h3 class="card__titre">Partenaire certifié MINERGIE</h3>
-            <div class="repris"><p>En tant que partenaire certifié MINERGIE, Bati Impulse est reconnu pour ses solutions énergétiques durables et efficaces, assurant à votre bâtiment une performance énergétique de premier plan.</p></div>
+            <div class="repris"><p>En tant que partenaire certifié MINERGIE, Bâti Impulse est reconnu pour ses solutions énergétiques durables et efficaces, assurant à votre bâtiment une performance énergétique de premier plan.</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 8. Ils nous font confiance : rotation 4 par 4 -->
     <section class="section section--serre theme-soft" id="confiance" aria-labelledby="confiance-titre">
       <div class="wrap">
         <div class="section__tete">
@@ -383,7 +371,6 @@
       </div>
     </section>
 
-    <!-- 9. Agréments -->
     <section class="section section--serre theme-light" id="agrements" aria-labelledby="agrements-titre">
       <div class="wrap">
         <div class="section__tete">
@@ -400,7 +387,7 @@
             <h3 class="card__titre">Partenaire certifié MINERGIE</h3>
           </li>
           <li class="card reveal" data-delai="2">
-            <div class="accueil-agrements__logo"><img src="assets/img/chauffez-renouvelable-logo.svg" alt="Chauffez renouvelable" width="300" height="24"></div>
+            <div class="accueil-agrements__logo"><img src="assets/img/chauffez-renouvelable-logo.svg" alt="" width="300" height="24"></div>
             <h3 class="card__titre">Chauffez renouvelable</h3>
           </li>
         </ul>
@@ -408,7 +395,6 @@
       </div>
     </section>
 
-    <!-- 10. Ressources : aperçu, article loi 2025 en vedette -->
     <section class="section theme-soft" id="ressources" aria-labelledby="ressources-titre">
       <div class="wrap">
         <div class="section__tete section__tete--ligne">
@@ -422,13 +408,13 @@
           <article class="card card--lien card--negatif accueil-ressources__vedette reveal">
             <img class="card__dessin" src="assets/img/dessins/blanc/pg-plan-deroule.svg" alt="" width="400" height="300">
             <p class="rangee"><span class="badge badge--accent">Article permanent</span><span class="badge">Article à paraître</span></p>
-            <h3 class="card__titre accueil-ressources__titre"><a class="card__lien" href="article-loi-energie-2025.html">Loi sur l'énergie : ce qui change depuis le 1er janvier 2025</a></h3>
-            <div class="tc tc--lignes" data-mots="20"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">En une phrase : pourquoi cette loi concerne tout propriétaire en Valais. · environ 20 mots</p></div>
+            <h3 class="card__titre accueil-ressources__titre"><a class="card__lien" href="article-loi-energie-2025.html">Loi sur l'énergie&nbsp;: ce qui change depuis le 1er janvier 2025</a></h3>
+            <div class="tc tc--lignes" data-mots="20"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">En une phrase&nbsp;: pourquoi cette loi concerne tout propriétaire en Valais. · environ 20 mots</p></div>
             <p class="card__pied"><span class="lien-fleche">Lire l'article</span></p>
           </article>
           <article class="card card--lien reveal" data-delai="1">
             <p class="rangee"><span class="badge">Guide</span><span class="badge">Titre à valider</span></p>
-            <h3 class="card__titre"><a class="card__lien" href="ressources.html">CECB, CECB Plus ou justificatif thermique : lequel vous faut-il ?</a></h3>
+            <h3 class="card__titre"><a class="card__lien" href="ressources.html">CECB, CECB Plus ou justificatif thermique&nbsp;: lequel vous faut-il ?</a></h3>
             <p class="card__pied"><span class="lien-fleche">Voir les ressources</span></p>
           </article>
           <article class="card card--lien reveal" data-delai="2">
@@ -440,7 +426,6 @@
       </div>
     </section>
 
-    <!-- 11. Bandeau final : commande CECB en surcouche -->
     <section class="section section--serre theme-light" id="commander" aria-labelledby="commander-titre">
       <div class="wrap">
         <div class="appel theme-dark">
@@ -461,7 +446,6 @@
     </section>
 
   </main>
-  <!-- ==================== FIN DU CONTENU PROPRE À LA PAGE ==================== -->
 
   <footer class="pied" id="pied" tabindex="-1">
     <div class="wrap">
@@ -510,7 +494,7 @@
         <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><button type="button" data-commande-cecb>Commander un CECB</button></li>
-          <li><button type="button" data-curseur-bascule aria-pressed="false">Curseur crayon : activer</button></li>
+          <li><button type="button" data-curseur-bascule aria-pressed="false">Curseur crayon&nbsp;: activer</button></li>
         </ul>
         <p class="pied__maquette">Maquette de proposition, Caractère Communication. Préversion de travail.</p>
         

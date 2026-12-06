@@ -22,7 +22,7 @@
   align-items: center;
   flex: 1;
 }
-/* Titre du 04.12 (83 signes) : taille réglée sur la largeur de la colonne de texte (unité cqi).
+/* Titre (83 signes) : taille réglée sur la largeur de la colonne de texte (unité cqi).
    Colonne de 392 px et plus : trois lignes, coupées au sens (la plus longue mesure 12,4 em,
    d'où 7,9 cqi). Colonne plus étroite (téléphone) : quatre lignes, 26 à 31 px.
    Navigateur sans requêtes de conteneur : la déclaration est ignorée, le titre garde --fs-3xl. */
@@ -72,7 +72,7 @@
 @keyframes accueil-fondu { to { opacity: 1; } }
 
 /* Illumination, une fois le croquis tracé : le toit, l'enveloppe, les fenêtres puis le socle
-   s'allument tour à tour en vert (« du toit aux fondations », maquette montrée le 28.08).
+   s'allument tour à tour en vert (« du toit aux fondations »).
    Sans effet en mouvement réduit ; le survol des pastilles reprend la main ensuite. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-svg .zone-toit      { animation: accueil-allumer 1.5s ease 2.5s backwards; }
@@ -265,7 +265,7 @@
 
 .accueil-cas__suite { margin-top: var(--sp-5); color: var(--c-ink-soft); max-width: 40ch; }
 .accueil-cas__suite + p { margin-top: var(--sp-4); }
-/* Une section, un écran : étude de cas resserrée (critique du tour 2) */
+/* Une section, un écran : étude de cas resserrée */
 .accueil-cas__temps .accueil-cas__etiquette { margin-bottom: var(--sp-2); }
 .accueil-cas__visuel .dessin { max-height: 220px; }
 @media (min-width: 1024px) { .accueil-cas__temps { gap: var(--sp-4); } .accueil-cas__temps > li:not(:last-child)::after { bottom: calc(-1 * var(--sp-4) + .3rem); } }
@@ -275,8 +275,7 @@
   .accueil-hero.section--plein { min-height: min(calc(100svh - var(--header-h) - 1.5rem), 960px); }
 }
 
-/* Marge de 24 px sous un écran, hors des trois formats de référence (balayage du 05.12, 414 tailles
-   de 1024 x 780 à 2560 x 1440 : 11 tailles sous la marge avant, voir le rapport de reprise). */
+/* Marge de 24 px sous un écran, hors des trois formats de référence. */
 /* « Approche », écrans courts : de 1100 à 1279 px de large le titre de la carte 2 passe sur deux
    lignes ; l'écart au-dessus des cartes et le dessin suivent la hauteur de la fenêtre. */
 @media (min-width: 1024px) and (min-height: 780px) and (max-height: 999px) {

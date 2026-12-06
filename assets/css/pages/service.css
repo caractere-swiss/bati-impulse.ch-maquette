@@ -7,7 +7,7 @@
 .card .tc, .card .puces, .card .fiche { margin-top: var(--sp-4); }
 .card__pied { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
 
-/* Sommaire de page : cartes-liens vers les ancres (à remonter au socle : .sommaire) */
+/* Sommaire de page : cartes-liens vers les ancres */
 .sommaire .card__numero { margin-bottom: var(--sp-4); }
 
 /* Dessins posés dans un duo */
@@ -16,18 +16,18 @@
 .steps + .steps__interlocuteur { margin-top: var(--sp-6); }
 .counts { margin-top: var(--sp-7); }
 
-/* Note interne de nomenclature : tableau des variantes */
+/* Tableau des variantes */
 .variantes { margin-top: var(--sp-3); display: grid; gap: .4rem; padding-left: 1.1rem; }
 .variantes li { list-style: disc; }
 
-/* Tête de section en duo (passe 3) : titre à gauche, gabarit court à droite,
+/* Tête de section en duo : titre à gauche, gabarit court à droite,
    pour que la section tienne dans un écran (828 px utiles en 1440 × 900). */
 .tete-duo { margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
 .duo.tete-duo > .section__tete { margin-bottom: 0; }
 @media (min-width: 1024px) and (min-height: 640px) {
   main.crans .tete-duo { margin-bottom: clamp(1.25rem, .5rem + 2.5svh, 3rem); }
 }
-/* Rangée dessin + deux cartes (passe 3, sections Rénovation et Pilotage) */
+/* Rangée dessin + deux cartes (sections Rénovation et Pilotage) */
 .grille--dessin { align-items: center; }
 .grille--dessin > .service-dessin { width: 100%; max-width: 360px; }
 @media (min-width: 1024px) {

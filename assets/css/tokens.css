@@ -1,16 +1,7 @@
-/* ==========================================================================
-   Bâti Impulse · jetons de conception (tokens)
-   Socle commun de la proposition de site, Caractère Communication, 11.2026.
-   Charte : #013334 principal, #10C76E accent, #F5F7F7 fond clair, blanc.
-   Règle de contraste : l'accent #10C76E n'est JAMAIS une couleur de texte
-   sur fond clair (2.23:1). Texte accent seulement sur #013334 (6.18:1),
-   ou texte #013334 sur aplat accent (6.18:1).
-   ========================================================================== */
+
 
 @font-face {
-  /* Fichier SinkinSans non fourni : seule une police installée localement est
-     utilisée. Pour la mise en ligne, déposer les fichiers .woff2 dans
-     assets/fonts/ et ajouter les url() ici (licence à vérifier). */
+  /* Police de marque : utilisée seulement si elle est installée sur l'appareil ; sinon la police de repli de la pile prend le relais. */
   font-family: "SinkinSans";
   src: local("SinkinSans"), local("Sinkin Sans"), local("SinkinSans-400Regular");
   font-weight: 400;
@@ -84,7 +75,6 @@
   --sp-8: 4rem;
   --sp-section: clamp(4rem, 2.5rem + 6vw, 8rem);
 
-  /* ---- Formes arrondies (D4 : « le carré fait ingénieur ») ---- */
   --r-pill: 999px;           /* boutons, badges, puces */
   --r-sm: 12px;              /* petits éléments, champs */
   --r-md: 20px;              /* cartes */

@@ -1,21 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Croquis vu de dessus d'une table d'assemblée avec un document au centre">
-  <!-- Croquis vu de dessus : table ovale d'assemblée de copropriétaires, sièges, une planche d'aide à la décision au centre. -->
   <rect x="70" y="96" width="260" height="112" rx="56"/>
   <rect x="82" y="108" width="236" height="88" rx="44" opacity=".35"/>
-  <!-- sièges -->
   <g opacity=".75">
     <rect x="106" y="62" width="34" height="22" rx="11"/><rect x="166" y="62" width="34" height="22" rx="11"/><rect x="226" y="62" width="34" height="22" rx="11"/><rect x="286" y="68" width="30" height="20" rx="10"/>
     <rect x="106" y="220" width="34" height="22" rx="11"/><rect x="166" y="220" width="34" height="22" rx="11"/><rect x="226" y="220" width="34" height="22" rx="11"/><rect x="286" y="216" width="30" height="20" rx="10"/>
     <rect x="30" y="140" width="22" height="34" rx="11"/><rect x="348" y="140" width="22" height="34" rx="11"/>
   </g>
-  <!-- planche d'aide à la décision : trois colonnes sans chiffres -->
   <rect x="150" y="124" width="100" height="56" rx="8" fill="#013334"/>
   <path d="M174 132V172M200 132V172M226 132V172" opacity=".3"/>
   <circle cx="162" cy="152" r="6" stroke="#10C76E" stroke-width="2"/>
   <circle cx="187" cy="152" r="6"/>
   <circle cx="213" cy="152" r="6"/>
   <circle cx="238" cy="152" r="6" opacity=".5"/>
-  <!-- feuilles devant les sièges -->
   <path d="M116 112h16M176 112h16M236 112h16M116 192h16M176 192h16M236 192h16" opacity=".5"/>
   <path d="M100 152a6 6 0 0 1 12 0M288 152a6 6 0 0 1 12 0" opacity=".4"/>
 </svg>

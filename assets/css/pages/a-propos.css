@@ -24,7 +24,7 @@
 .agrement__logo img[src*="chauffez"] { max-height: 22px; }
 
 /* « Une entreprise de Sion » : colonnes alignées en haut, cadres photo côte à côte
-   sur bureau, pour que la section tienne dans un écran (critique du tour 2) */
+   sur bureau, pour que la section tienne dans un écran */
 .apropos-entreprise .duo { align-items: start; }
 @media (min-width: 1024px) {
   .apropos-entreprise .photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
@@ -33,7 +33,7 @@
   .apropos-entreprise .cadre-photo--grand .dessin { max-height: 170px; }
 }
 
-/* Équipe : noms et fonctions repris du site actuel, sans portrait (D8). */
+/* Équipe : noms et fonctions repris du site actuel, sans portrait. */
 .equipe { margin-top: var(--sp-5); }
 .equipe__liste { list-style: none; margin: var(--sp-2) 0 var(--sp-2); padding: 0; display: grid; gap: var(--sp-2); }
 .equipe__liste li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--line); }

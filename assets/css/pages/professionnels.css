@@ -9,7 +9,7 @@
 .public__dessin { max-width: 440px; justify-self: center; }
 @media (max-width: 767px) { .public__dessin { max-width: 280px; justify-self: start; } }
 
-/* Étude de cas à remplir (propre à la page ; l'accueil et Ressources ont leur propre variante, voir _socle.md) */
+/* Étude de cas à remplir (propre à la page ; l'accueil et Ressources ont leur propre variante) */
 .cas { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(1.5rem, 1rem + 2vw, 3rem); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
 .cas__entete { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
 .cas__titre { font-size: var(--fs-xl); margin-top: var(--sp-4); }
@@ -39,7 +39,7 @@
 .limites .tc { max-width: none; }
 .cas-suivant .marque { align-self: flex-start; }
 
-/* Passe 3 : l'étude de cas tient en trois sections d'un écran chacune
+/* L'étude de cas tient en trois sections d'un écran chacune
    (828 px utiles en 1440 × 900) : en-tête du cas, déroulé et résultat, cas suivants. */
 .cas__champs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cas--suite { grid-template-columns: minmax(0, 1fr); }
@@ -54,8 +54,7 @@
   main.crans > .section[aria-labelledby="cas-titre"] { padding-block: clamp(2rem, .25rem + 4svh, 6rem); }
 }
 
-/* Reprise du 05.12.2026.
-   Titre de page en une phrase (service et publics) : un cran plus petit que les autres
+/* Titre de page en une phrase (service et publics) : un cran plus petit que les autres
    titres de page, pour tenir en quatre lignes à côté du dessin. */
 .page-hero h1 { font-size: var(--fs-2xl); max-width: 27ch; }
 .page-hero h1 .provisoire__marque { color: var(--c-ink-soft); letter-spacing: .05em; vertical-align: middle; margin: 0 0 0 .35em; white-space: nowrap; }

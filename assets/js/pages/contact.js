@@ -1,6 +1,4 @@
-/* Page Contact · formulaire maquette (aucun envoi).
-   Validation accessible : erreurs liées par aria-describedby, alerte role="alert",
-   focus sur le premier champ fautif. Pot de miel + case anti-robot (D5). */
+
 (function () {
   "use strict";
   var form = document.getElementById("form-contact");
@@ -32,7 +30,9 @@
 
     if (!nom.value.trim()) { poser(nom, "ct-err-nom", "Indiquez votre nom et votre prénom."); erreurs.push(nom); }
     if (!mail.value.trim()) { poser(mail, "ct-err-courriel", "Indiquez votre adresse de courriel."); erreurs.push(mail); }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) { poser(mail, "ct-err-courriel", "L'adresse semble incomplète, par exemple il manque le @ ou le domaine."); erreurs.push(mail); }
+    else if (!/^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(mail.value.trim())) { poser(mail, "ct-err-courriel", "L'adresse semble incomplète, par exemple il manque le @ ou le domaine."); erreurs.push(mail); }
+    var tel = $("ct-tel");
+    if (tel && tel.value.trim() && !(/^\+?[0-9][0-9 ().\/-]{5,}$/.test(tel.value.trim()) && tel.value.replace(/\D/g, "").length >= 9)) { poser(tel, "ct-err-tel", "Le numéro semble incomplet. Exemple : 027 000 00 00."); erreurs.push(tel); }
     if (!objet.value) { poser(objet, "ct-err-objet", "Choisissez l'objet de votre message."); erreurs.push(objet); }
     if (!profil) { poser(groupeProfil, "ct-err-profil", "Indiquez si vous êtes un particulier ou un professionnel."); erreurs.push(form.querySelector("input[name=profil]")); }
     if (!msg.value.trim()) { poser(msg, "ct-err-message", "Écrivez votre message."); erreurs.push(msg); }
@@ -46,7 +46,6 @@
       erreurs[0].focus();
       return;
     }
-    // Maquette : aucun envoi. Le pot de miel (#ct-site) serait contrôlé ici côté serveur.
     fin.hidden = false;
     fin.focus();
   });

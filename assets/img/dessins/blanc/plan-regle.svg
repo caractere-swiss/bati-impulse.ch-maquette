@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Plan d'architecte avec règle et crayon">
-  <!-- Feuille de plan, règle graduée et crayon. -->
   <path d="M54 46L300 30L322 236L76 254Z"/>
   <path d="M62 54L292 39" opacity=".25"/>
-  <!-- pièces du plan -->
   <g opacity=".8">
     <path d="M96 84L270 72L282 200L108 212Z"/>
     <path d="M182 78L190 162M104 150L200 143M190 162L280 156"/>
@@ -10,15 +8,12 @@
     <path d="M224 110l40-3" opacity=".5" />
   </g>
   <path d="M236 159l2 28M236 187c-12 0-20-10-20-27" opacity=".5"/>
-  <!-- cote -->
   <path d="M96 226L282 214" opacity=".5"/>
   <path d="M96 220v12M282 208v12" opacity=".5"/>
-  <!-- règle -->
   <g transform="rotate(-24 250 250)">
     <rect x="150" y="236" width="210" height="28" rx="5"/>
     <path d="M166 236v10M180 236v6M194 236v10M208 236v6M222 236v10M236 236v6M250 236v10M264 236v6M278 236v10M292 236v6M306 236v10M320 236v6M334 236v10" opacity=".6"/>
   </g>
-  <!-- crayon -->
   <g transform="rotate(38 330 96)">
     <rect x="300" y="88" width="100" height="16" rx="4"/>
     <path d="M300 88l-20 8 20 8"/>

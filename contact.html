@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact · Bâti Impulse, Sion</title>
-  <meta name="description" content="Écrire à Bâti Impulse Sàrl, Sion : info@bati-impulse.ch, +41 27 565 44 42. Formulaire de contact et commande du CECB en ligne.">
+  <meta name="description" content="Écrire à Bâti Impulse Sàrl, Sion : info@bati-impulse.ch, +41 27 565 44 42. Formulaire de contact et commande du CECB en ligne.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#013334">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
   <script src="assets/js/pages/contact.js" defer></script>
 </head>
 <body>
-  <div class="bandeau-previsualisation" role="note" style="background:#0b3d2e;color:#fff;text-align:center;padding:.5rem 1rem;font:600 .9rem/1.4 system-ui,sans-serif">Préversion de travail : textes et dessins provisoires, non validés par le client.</div>
+  <div class="bandeau-previsualisation" role="note">Préversion de travail&nbsp;: textes et dessins provisoires, non validés par le client.</div>
 <div class="evitement">
     <a href="#contenu">Aller au contenu</a>
     <a href="#pied">Aller au pied de page</a>
@@ -79,7 +79,7 @@
             <h1>Contact</h1>
             <div class="tc tc--court mt-5" data-mots="30">
               <p class="tc__marque">[TEXTE CLIENT]</p>
-              <p class="tc__intention">Invitation simple à écrire : une question sur un bâtiment, un projet, un certificat. Le courriel est le meilleur moyen de commencer.</p>
+              <p class="tc__intention">Invitation simple à écrire&nbsp;: une question sur un bâtiment, un projet, un certificat. Le courriel est le meilleur moyen de commencer.</p>
               <p class="tc__cible">Environ 30 mots</p>
             </div>
             <div class="page-hero__actions">
@@ -112,7 +112,7 @@
             <svg class="dessin canal__picto" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="12" width="36" height="26" rx="6"/><path d="M8 15l16 12 16-12" class="acc"/></svg>
             <h3 class="card__titre">Courriel</h3>
             <p><a class="canal__lien" href="mailto:info@bati-impulse.ch">info@bati-impulse.ch</a></p>
-            <p class="card__texte petit">Le canal principal : pièces jointes, plans et validations.</p>
+            <p class="card__texte petit">Le canal principal&nbsp;: pièces jointes, plans et validations.</p>
           </li>
           <li class="card card--plein canal">
             <svg class="dessin canal__picto" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 6h8l3 10-5 4c2 5 6 9 11 11l4-5 10 3v8c0 2-2 4-4 4C21 41 7 27 7 10c0-2 2-4 4-4z"/></svg>
@@ -128,7 +128,7 @@
           </li>
         </ul>
         <div class="rdv">
-          <p><strong>Prendre rendez-vous en ligne</strong> <span class="marque">[À CONFIRMER : outil et lien]</span></p>
+          <p><strong>Prendre rendez-vous en ligne</strong> <span class="marque">[À CONFIRMER&nbsp;: outil et lien]</span></p>
         </div>
         
       </div>
@@ -148,13 +148,13 @@
         </div>
 
         <form class="form form-contact" id="form-contact" novalidate aria-describedby="form-contact-note">
-          <p id="form-contact-note" class="petit texte-muet">Les champs marqués d'un astérisque sont obligatoires. Maquette : aucun message n'est envoyé.</p>
+          <p id="form-contact-note" class="petit texte-muet">Les champs marqués d'un astérisque sont obligatoires. Maquette&nbsp;: aucun message n'est envoyé.</p>
           <div class="form-contact__alerte" role="alert" aria-live="assertive"></div>
 
           <div class="form__ligne">
             <div class="champ">
               <label class="champ__label" for="ct-nom">Nom et prénom *</label>
-              <input type="text" id="ct-nom" name="nom" autocomplete="name" required aria-describedby="ct-err-nom">
+              <input type="text" id="ct-nom" name="nom" autocomplete="name" maxlength="100" required aria-describedby="ct-err-nom">
               <p class="champ__erreur" id="ct-err-nom"></p>
             </div>
             <div class="champ">
@@ -167,7 +167,8 @@
           <div class="form__ligne">
             <div class="champ">
               <label class="champ__label" for="ct-tel">Téléphone <span class="champ__facultatif">(facultatif)</span></label>
-              <input type="tel" id="ct-tel" name="telephone" autocomplete="tel" inputmode="tel">
+              <input type="tel" id="ct-tel" name="telephone" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="ct-err-tel">
+              <p class="champ__erreur" id="ct-err-tel"></p>
             </div>
             <div class="champ">
               <label class="champ__label" for="ct-objet">Objet *</label>
@@ -192,7 +193,7 @@
 
           <div class="champ">
             <label class="champ__label" for="ct-message">Votre message *</label>
-            <textarea id="ct-message" name="message" rows="3" required aria-describedby="ct-aide-message ct-err-message"></textarea>
+            <textarea id="ct-message" name="message" rows="3" maxlength="4000" required aria-describedby="ct-aide-message ct-err-message"></textarea>
             <p class="champ__aide" id="ct-aide-message">Type de bâtiment, commune, ce que vous souhaitez savoir.</p>
             <p class="champ__erreur" id="ct-err-message"></p>
           </div>
@@ -211,7 +212,7 @@
             <label class="choix choix--compact">
               <input type="checkbox" id="ct-donnees" name="donnees" required aria-describedby="ct-err-donnees">
               <span><span class="choix__titre">J'accepte que mes données servent à répondre à ma demande</span>
-              <span class="choix__texte">Voir la <a href="mentions-legales.html#donnees-titre">protection des données</a>. <span class="marque">[À CONFIRMER : texte du consentement]</span></span></span>
+              <span class="choix__texte">Voir la <a href="mentions-legales.html#donnees-titre">protection des données</a>. <span class="marque">[À CONFIRMER&nbsp;: texte du consentement]</span></span></span>
             </label>
             <p class="champ__erreur" id="ct-err-donnees"></p>
           </div>
@@ -220,7 +221,7 @@
             <button type="submit" class="btn btn--primary">Préparer le message</button>
           <div class="form-contact__fin" role="status" aria-live="polite" tabindex="-1" hidden>
             <p><strong>Message prêt, aucun envoi effectué.</strong></p>
-            <p class="petit">Maquette : le formulaire sera raccordé à la messagerie du site lors de la mise en ligne.</p>
+            <p class="petit">Maquette&nbsp;: le formulaire sera raccordé à la messagerie du site lors de la mise en ligne.</p>
           </div>
             
           </div>
@@ -245,7 +246,7 @@
               <circle cx="350" cy="190" r="10" fill="var(--c-accent)" stroke="none"/>
               <path d="M350 190V118" class="acc" stroke-width="2.4"/>
               <rect x="300" y="80" width="200" height="40" rx="20" fill="var(--c-accent)" stroke="none"/>
-              <text x="400" y="106" text-anchor="middle" fill="var(--c-ink)" stroke="none" font-size="17" font-weight="500">Rue des Platanes 1</text>
+              <text x="400" y="106" text-anchor="middle" fill="var(--c-ink)" stroke="none" font-size="17" font-weight="500">Bâti Impulse</text>
             </svg>
           </figure>
           <div>
@@ -254,7 +255,7 @@
             <address class="acces__adresse">Bâti Impulse Sàrl<br>Rue des Platanes 1 <span class="marque">[À VALIDER]</span><br>1950 Sion</address>
             <div class="tc tc--court mt-5" data-mots="30">
               <p class="tc__marque">[TEXTE CLIENT]</p>
-              <p class="tc__intention">Comment venir : stationnement, transports publics, accès au bureau. Uniquement ce que le client confirme.</p>
+              <p class="tc__intention">Comment venir&nbsp;: stationnement, transports publics, accès au bureau. Uniquement ce que le client confirme.</p>
               <p class="tc__cible">Environ 30 mots</p>
             </div>
             
@@ -312,7 +313,7 @@
         <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><button type="button" data-commande-cecb>Commander un CECB</button></li>
-          <li><button type="button" data-curseur-bascule aria-pressed="false">Curseur crayon : activer</button></li>
+          <li><button type="button" data-curseur-bascule aria-pressed="false">Curseur crayon&nbsp;: activer</button></li>
         </ul>
         <p class="pied__maquette">Maquette de proposition, Caractère Communication. Préversion de travail.</p>
       </div>

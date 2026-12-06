@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Plan déroulé à plat depuis son rouleau">
-  <!-- Un seul rouleau à gauche, la feuille de plan en sort à plat, léger biais. -->
   <g transform="rotate(-4 200 150)">
-    <!-- rouleau -->
     <ellipse cx="86" cy="70" rx="18" ry="7"/>
     <ellipse cx="86" cy="70" rx="6" ry="2.4" opacity=".6"/>
     <path d="M68 70V226M104 70V226"/>
     <path d="M68 226c0 4 8 7 18 7s18-3 18-7"/>
     <path d="M78 80V218" opacity=".35"/>
-    <!-- feuille à plat -->
     <path d="M104 80H330V222H104"/>
     <path d="M330 204c-7 3-13 9-16 18" opacity=".5"/>
-    <!-- traits de plan -->
     <g opacity=".75">
       <path d="M132 102h150v88H132z"/>
       <path d="M206 102v46M132 148h74M248 148h34"/>

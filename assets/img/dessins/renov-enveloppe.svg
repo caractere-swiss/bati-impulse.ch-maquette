@@ -1,22 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#013334" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Immeuble au trait, enveloppe soulignée, repères : l'enveloppe d'abord, les installations ensuite">
-  <!-- Croquis : immeuble au trait ; contour d'enveloppe en vert, repère 1 ; installation au sous-sol. Pas de panneaux en toiture. -->
   <path d="M20 250H380" opacity=".5"/>
   <path d="M20 250v24H380v-24" opacity=".25"/>
-  <!-- immeuble -->
   <path d="M110 250V86Q110 74 122 74H278Q290 74 290 86V250"/>
-  <!-- enveloppe isolée -->
   <path d="M102 250V82Q102 66 118 66H282Q298 66 298 82V250" stroke="#10C76E" stroke-width="2.4" stroke-dasharray="7 6"/>
-  <!-- fenêtres -->
   <g opacity=".55">
     <rect x="130" y="96" width="30" height="34" rx="6"/><rect x="185" y="96" width="30" height="34" rx="6"/><rect x="240" y="96" width="30" height="34" rx="6"/>
     <rect x="130" y="148" width="30" height="34" rx="6"/><rect x="185" y="148" width="30" height="34" rx="6"/><rect x="240" y="148" width="30" height="34" rx="6"/>
     <rect x="130" y="200" width="30" height="34" rx="6"/><rect x="240" y="200" width="30" height="34" rx="6"/>
   </g>
   <path d="M188 250V210Q188 202 196 202H204Q212 202 212 210V250"/>
-  <!-- installation au sous-sol -->
   <rect x="248" y="254" width="30" height="16" rx="5" opacity=".7"/>
   <path d="M256 262h14" opacity=".5"/>
-  <!-- repères : 1 l'enveloppe d'abord, 2 les installations ensuite -->
   <g stroke-width="1.6">
     <circle cx="346" cy="120" r="14" stroke="#10C76E" stroke-width="2"/><path d="M332 120H300" opacity=".5"/>
     <circle cx="346" cy="262" r="14"/><path d="M332 262H280" opacity=".5"/>

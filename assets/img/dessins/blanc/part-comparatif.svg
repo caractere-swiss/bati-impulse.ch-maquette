@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Croquis de deux documents : un certificat énergétique et un plan tamponné">
-  <!-- Croquis : à gauche le certificat (CECB, potentiel), à droite le plan tamponné (justificatif, autorisation de construire). -->
   <g opacity=".35"><path d="M24 268H376"/><path d="M44 278H356" stroke-dasharray="3 7"/></g>
-  <!-- certificat -->
   <rect x="44" y="52" width="140" height="196" rx="14"/>
   <path d="M64 78H144M64 92H124" opacity=".5"/>
   <g>
@@ -14,15 +12,12 @@
   <path d="M64 220H120M64 230H100" opacity=".4"/>
   <circle cx="160" cy="224" r="12" opacity=".6"/>
   <path d="M154 224l4 4 8-8" stroke="#10C76E" stroke-width="2"/>
-  <!-- plan avec tampon -->
   <rect x="214" y="70" width="150" height="178" rx="14"/>
   <path d="M232 92H346V196H232Z" opacity=".55"/>
   <path d="M232 140H290V196M290 116V140M310 92V160H346" opacity=".55"/>
   <path d="M262 196V186M318 160V170" opacity=".4"/>
   <path d="M232 212H300M232 224H280" opacity=".4"/>
-  <!-- tampon arrondi -->
   <circle cx="326" cy="220" r="20" stroke="#10C76E" stroke-width="2.4"/>
   <circle cx="326" cy="220" r="13" stroke="#10C76E" stroke-width="1.6" opacity=".8"/>
-  <!-- trombone -->
   <path d="M236 62v22a7 7 0 0 0 14 0V58a5 5 0 0 0-10 0v24" opacity=".7"/>
 </svg>

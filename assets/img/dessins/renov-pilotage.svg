@@ -1,25 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#013334" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Un interlocuteur au centre, relié aux corps de métier du chantier">
-  <!-- Croquis : un point central (un interlocuteur) relié à cinq corps de métier dessinés au trait. -->
   <g opacity=".4" stroke-dasharray="4 6">
     <path d="M164 124L119 91M236 124L281 91M159 166L104 187M241 166L296 187M200 194L200 226"/>
   </g>
-  <!-- centre -->
   <circle cx="200" cy="150" r="38" stroke="#10C76E"/>
   <circle cx="200" cy="138" r="9"/>
   <path d="M182 168c4-12 32-12 36 0"/>
-  <!-- façadier : truelle -->
   <circle cx="90" cy="70" r="30"/>
   <path d="M76 80L98 58L106 66L84 88Z"/><path d="M98 58l8-8" />
-  <!-- menuisier : fenêtre -->
   <circle cx="310" cy="70" r="30"/>
   <rect x="296" y="54" width="28" height="32" rx="5"/><path d="M310 54v32M296 70h28" opacity=".6"/>
-  <!-- chauffagiste : radiateur -->
   <circle cx="70" cy="200" r="30"/>
   <rect x="54" y="188" width="32" height="22" rx="5"/><path d="M62 188v22M70 188v22M78 188v22" opacity=".6"/><path d="M58 210v6M82 210v6"/>
-  <!-- couvreur : toiture -->
   <circle cx="330" cy="200" r="30"/>
   <path d="M312 212L330 192L348 212"/><path d="M316 212h28" opacity=".6"/>
-  <!-- documents : soumissions -->
   <circle cx="200" cy="262" r="30"/>
   <rect x="188" y="246" width="24" height="30" rx="4"/><path d="M193 255h14M193 262h14M193 269h9" opacity=".6"/>
 </svg>

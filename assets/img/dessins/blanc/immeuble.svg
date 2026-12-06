@@ -1,28 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Croquis d'un immeuble locatif">
-  <!-- Croquis d'architecte : immeuble locatif de quatre niveaux, balcons, toit plat avec acrotère. -->
   <g opacity=".35"><path d="M22 262H378"/><path d="M40 272H360" stroke-dasharray="3 7"/></g>
   <path d="M86 262V52M314 262V52"/>
   <path d="M74 52H326M80 44H320" />
   <path d="M80 44V52M320 44V52"/>
-  <!-- niveaux -->
   <path d="M86 104H314M86 156H314M86 208H314" opacity=".4"/>
-  <!-- fenêtres, 4 niveaux x 4 travées -->
   <g>
     <rect x="104" y="66" width="30" height="28" rx="3"/><rect x="156" y="66" width="30" height="28" rx="3"/><rect x="214" y="66" width="30" height="28" rx="3"/><rect x="266" y="66" width="30" height="28" rx="3"/>
     <rect x="104" y="118" width="30" height="28" rx="3"/><rect x="156" y="118" width="30" height="28" rx="3"/><rect x="214" y="118" width="30" height="28" rx="3"/><rect x="266" y="118" width="30" height="28" rx="3"/>
     <rect x="104" y="170" width="30" height="28" rx="3"/><rect x="156" y="170" width="30" height="28" rx="3"/><rect x="214" y="170" width="30" height="28" rx="3"/><rect x="266" y="170" width="30" height="28" rx="3"/>
   </g>
-  <!-- balcons -->
   <path d="M146 98H196V104M146 98V104M204 150H254V156M204 150V156M146 202H196V208M146 202V208" />
   <path d="M152 98V104M160 98V104M168 98V104M176 98V104M184 98V104M190 98V104" opacity=".4"/>
-  <!-- rez : entrée et vitrines -->
   <path d="M182 262V224Q200 216 218 224V262"/>
   <rect x="104" y="224" width="54" height="30" rx="3"/>
   <rect x="242" y="224" width="54" height="30" rx="3"/>
-  <!-- immeuble voisin, en retrait -->
   <path d="M314 120H360V262M24 262V138H86" opacity=".35"/>
   <path d="M330 140h14M330 170h14M330 200h14M40 160h30M40 190h30" opacity=".3"/>
-  <!-- touche d'accent : enveloppe -->
   <path d="M80 56V262" stroke="#10C76E" stroke-width="2.4" stroke-dasharray="1 7"/>
   <path d="M320 56V262" stroke="#10C76E" stroke-width="2.4" stroke-dasharray="1 7"/>
 </svg>

@@ -2,7 +2,7 @@
    Bâti Impulse · comportements communs (vanilla, chargé avec defer)
    Menu mobile, sous-menu Services, apparition au défilement, compteurs,
    rotation des logos 4 par 4, lien actif, année, accordéon, curseur (option),
-   crans de défilement, bascule des notes internes.
+   crans de défilement.
    Aucune dépendance. Fonctionne servi en http comme ouvert en file://.
    ========================================================================== */
 (function () {
@@ -128,7 +128,7 @@
      <span class="count__num" data-count="4">4</span>
      Options : data-count-duree (ms), data-count-prefixe, data-count-suffixe.
      Le texte initial est la valeur finale (lisible sans JS et en mouvement réduit).
-     Ne JAMAIS mettre de chiffre inventé : sinon <span class="marque">[CHIFFRE CLIENT]</span>. */
+     Aucun chiffre inventé : une valeur non fournie reste une marque visible. */
   function formater(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "’"); }
   function initCompteurs() {
     var els = $all("[data-count]");
@@ -291,15 +291,7 @@
     });
   }
 
-
-  /* ---------- 10. Crans : défilement section par section (D4) ----------
-     Le CSS seul (scroll-snap mandatory) retenait les petits pas de molette et
-     de pavé tactile. Ici : un pas de molette (ou un geste cumulé de plus de
-     30 px) fait passer à la section suivante ou précédente, en défilement doux.
-     Une section plus haute que l'écran se lit librement jusqu'à son bord, puis
-     le geste suivant cranque. Actif seulement : main.crans, écran >= 1024 x 780,
-     pointeur fin (souris, pavé tactile), sans mouvement réduit, surcouche et
-     menu fermés. Ailleurs, le CSS garde un repli « proximity » non bloquant. */
+  
   function initCrans() {
     var main = doc.querySelector("main.crans");
     if (!main) return;
@@ -426,61 +418,6 @@
     window.addEventListener("mousedown", function () { if (anim) { cancelAnimationFrame(anim); anim = null; verrou = false; } });
   }
 
-  /* ---------- 11. Notes internes : masquables pour une présentation ----------
-     Masquées par défaut (261204). ?notes=oui les affiche (mémorisé), ?notes=non les masque,
-     ?notes=ouvertes les affiche dépliées ; par défaut, chaque note est une
-     pastille « Note interne » qui se déplie au clic ou au clavier.
-     mémorisé comme le curseur. Bascule dans le pied : [data-notes-bascule]. */
-  function initNotes() {
-    var cle = "bi-notes";
-    var btn = doc.querySelector("[data-notes-bascule]");
-    var masque = true; // 261204 : masquées par défaut (présentation client) ; le bouton du pied les affiche
-    try { if (window.localStorage.getItem(cle) === "oui") masque = false; } catch (e) { masque = true; }
-    var param = null;
-    try { param = new URLSearchParams(window.location.search).get("notes"); } catch (e) { param = null; }
-    if (param === "non" || param === "oui") {
-      masque = param === "non";
-      try { window.localStorage.setItem(cle, param); } catch (e) { /* stockage indisponible */ }
-    }
-    // Notes repliées en pastille (critique du tour 2 : elles ne doivent pas
-    // allonger les sections). ?notes=ouvertes les déplie toutes.
-    var ouvertes = param === "ouvertes";
-    doc.querySelectorAll(".note-interne").forEach(function (note, i) {
-      if (note.querySelector(".note-interne__bascule")) return;
-      var corps = doc.createElement("span");
-      corps.className = "note-interne__corps";
-      corps.id = note.id ? note.id + "-corps" : "note-interne-" + (i + 1);
-      while (note.firstChild) corps.appendChild(note.firstChild);
-      var b = doc.createElement("button");
-      b.type = "button";
-      b.className = "note-interne__bascule";
-      b.setAttribute("aria-controls", corps.id);
-      b.textContent = "Note interne";
-      note.appendChild(b);
-      note.appendChild(corps);
-      function etat(ouvert) {
-        note.classList.toggle("note-interne--repliee", !ouvert);
-        b.setAttribute("aria-expanded", ouvert ? "true" : "false");
-      }
-      etat(ouvertes);
-      b.addEventListener("click", function () { etat(b.getAttribute("aria-expanded") !== "true"); });
-    });
-    function appliquer() {
-      root.classList.toggle("notes-masquees", masque);
-      if (btn) {
-        btn.setAttribute("aria-pressed", masque ? "true" : "false");
-        btn.textContent = masque ? "Notes internes : afficher" : "Notes internes : masquer";
-      }
-    }
-    appliquer();
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      masque = !masque;
-      try { window.localStorage.setItem(cle, masque ? "non" : "oui"); } catch (e) { /* stockage indisponible */ }
-      appliquer();
-    });
-  }
-
   function init() {
     initMenu();
     initSousMenus();
@@ -492,7 +429,6 @@
     initAccordeons();
     initCurseur();
     initCrans();
-    initNotes();
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();

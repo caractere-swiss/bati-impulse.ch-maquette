@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Document de certificat énergétique avec échelle de classes">
-  <!-- Certificat : feuille, échelle de classes A à G au trait (sans couleurs de classe), sceau. -->
   <path d="M110 30H262L300 68V270H110Z"/>
   <path d="M262 30V68H300"/>
   <path d="M134 60H222M134 76H196" opacity=".6"/>
-  <!-- échelle des classes, au trait -->
   <g>
     <path d="M134 100H178l8 8-8 8H134Z"/>
     <path d="M134 122H190l8 8-8 8H134Z"/>
@@ -16,13 +14,10 @@
   <g fill="currentColor" stroke="none" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="11" font-weight="500">
     <text x="140" y="112">A</text><text x="140" y="134">B</text><text x="140" y="156">C</text><text x="140" y="178">D</text><text x="140" y="200">E</text><text x="140" y="222">F</text><text x="140" y="244">G</text>
   </g>
-  <!-- repère neutre (aucune classe affichée comme résultat) -->
   <path d="M276 150h-16" stroke="#10C76E" stroke-width="2.4"/>
   <path d="M264 144l-6 6 6 6" stroke="#10C76E" stroke-width="2.4"/>
-  <!-- sceau -->
   <circle cx="268" cy="236" r="20"/>
   <circle cx="268" cy="236" r="13" opacity=".5"/>
   <path d="M256 254l-6 22 12-8 6 10 4-20M280 254l6 22-12-8" opacity=".7"/>
-  <!-- feuille arrière -->
   <path d="M100 40V280H290" opacity=".3"/>
 </svg>

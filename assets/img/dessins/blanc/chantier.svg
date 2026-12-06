@@ -1,19 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Croquis d'un chantier avec échafaudage">
-  <!-- Façade en rénovation, échafaudage, échelle et cône. -->
   <g opacity=".35"><path d="M20 262H380"/></g>
-  <!-- bâtiment -->
   <path d="M112 262V78L196 36L280 78V262" />
   <rect x="140" y="104" width="30" height="34" rx="3" opacity=".6"/><rect x="222" y="104" width="30" height="34" rx="3" opacity=".6"/>
   <rect x="140" y="170" width="30" height="34" rx="3" opacity=".6"/><rect x="222" y="170" width="30" height="34" rx="3" opacity=".6"/>
   <path d="M182 262V226h28v36" opacity=".6"/>
-  <!-- échafaudage -->
   <path d="M92 262V60M300 262V60M92 148H300M92 214H300M92 82H300"/>
   <path d="M92 82L140 148M140 82L92 148M252 148L300 214M300 148L252 214" opacity=".35"/>
   <path d="M86 148h220M86 214h220" stroke="#10C76E" stroke-width="2.4"/>
-  <!-- échelle -->
   <path d="M320 262L344 120M340 262L364 120"/>
   <path d="M323 244h20M326 224h20M330 204h20M333 184h20M337 164h20M340 144h20" opacity=".7"/>
-  <!-- cône de chantier -->
   <path d="M40 262l14-44h8l14 44Z"/>
   <path d="M48 240h20" />
   <path d="M34 262h48" />

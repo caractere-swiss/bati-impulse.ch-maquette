@@ -161,14 +161,6 @@ strong, b { font-weight: var(--fw-medium); }
 }
 .section__tete h2 + p, .section__tete h2 + .chapeau { margin-top: var(--sp-4); }
 
-/* ---------- 6. Défilement section par section (D4) ----------
-   Crans actifs seulement : écran >= 1024 px de large ET >= 640 px de haut,
-   sans préférence de mouvement réduit, et si la page ne s'en exclut pas
-   (main[data-crans="non"] pour les textes longs : article, mentions légales).
-   Une section plus haute que l'écran se lit librement puis cranque à la suivante.
-   Le pilotage est fait par main.js (§10, molette et Page suivante) : le CSS en
-   « mandatory » retenait les petits pas de molette et de pavé tactile (critique
-   du tour 1). Repli sans JS ou sur écran tactile : « proximity », jamais bloquant. */
 @media (min-width: 1024px) and (min-height: 780px) and (prefers-reduced-motion: no-preference) {
   html:has(main.crans) { scroll-snap-type: y proximity; }
   html:has(main.crans):has(dialog[open]),
@@ -178,12 +170,7 @@ strong, b { font-weight: var(--fw-medium); }
   main.crans ~ .pied { scroll-snap-align: start; }
   main.crans > .section, main.crans > .page-hero { scroll-snap-stop: normal; }
 }
-/* Une section, un écran (critique du tour 2) : marges verticales indexées sur
-   la hauteur de la fenêtre, pas sur la largeur, pour que titre et contenu
-   tiennent ensemble sous l'en-tête (828 px utiles en 1440 x 900).
-   Appliqué aussi en mouvement réduit : la maquette se présente dans
-   ce mode avec des sections qui tiennent dans l'écran ; les crans, eux, restent
-   coupés en mouvement réduit (aucun défilement imposé, aucune animation). */
+
 @media (min-width: 1024px) and (min-height: 640px) {
   main.crans > .section { padding-block: clamp(2.5rem, 1rem + 5svh, 7rem); }
   main.crans > .section.section--serre { padding-block: clamp(2rem, .5rem + 4svh, 5rem); }
@@ -208,7 +195,7 @@ strong, b { font-weight: var(--fw-medium); }
   align-items: center;
 }
 .duo--texte-large { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
-.duo--haut { align-items: start; }  /* titre et gabarit qui partent de la même ligne */
+.duo--haut { align-items: start; }  
 @media (max-width: 1023px) {
   .grille--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grille--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -290,9 +277,7 @@ strong, b { font-weight: var(--fw-medium); }
   --btn-bg: var(--c-white); --btn-fg: var(--c-ink); --btn-bg-hover: var(--c-accent); --btn-fg-hover: var(--c-ink);
   --focus-color: var(--c-accent); --focus-ring: 0 0 0 3px var(--c-ink), 0 0 0 6px var(--c-accent);
 }
-/* Carte posée sur une section foncée : aplat léger et contour, même rayon que
-   partout ailleurs (critique du tour 2 : les cartes négatives se confondaient
-   avec le fond #013334). Passe 3 : aplat 8 % et contour 18 % pour une vraie forme de carte. Texte muet #B8C9C9 sur l'aplat composé #154344 : 6.2:1 ; surtitre #10C76E : 4.8:1. */
+
 .theme-dark .card,
 .theme-dark .card--negatif {
   background: rgba(255, 255, 255, .08);
@@ -347,14 +332,6 @@ strong, b { font-weight: var(--fw-medium); }
 .badge--accent { background: var(--c-accent); color: var(--c-ink); border-color: transparent; }
 .badge--sombre { background: var(--c-ink); color: var(--c-white); border-color: transparent; }
 
-/* ---------- 11. Gabarits de contenu client ----------
-   .tc : bloc [TEXTE CLIENT] (D6 : Frédéric écrit, Caractère fournit le gabarit).
-   Structure :
-   <div class="tc" data-mots="120">
-     <p class="tc__marque">[TEXTE CLIENT]</p>
-     <p class="tc__intention">Intention du paragraphe…</p>
-     <p class="tc__cible">Environ 120 mots</p>
-   </div> */
 .tc {
   position: relative;
   padding: var(--sp-5) var(--sp-5) var(--sp-5) calc(var(--sp-5) + 6px);
@@ -386,14 +363,7 @@ strong, b { font-weight: var(--fw-medium); }
 .theme-dark .tc, .card--negatif .tc, .appel .tc { border-color: rgba(255, 255, 255, .55); background: repeating-linear-gradient(135deg, transparent 0 11px, rgba(255, 255, 255, .04) 11px 22px), rgba(255, 255, 255, .04); }
 .theme-dark .tc__marque, .card--negatif .tc__marque, .appel .tc__marque { background: var(--c-accent); color: var(--c-ink); }
 .theme-accent .tc { border-color: var(--c-ink); background: rgba(255, 255, 255, .25); }
-/* .tc--lignes : texte court (25 mots ou moins). Fausses lignes grises arrondies,
-   puce [TEXTE CLIENT] et intention en légende : la page garde l'allure d'une
-   proposition plutôt que d'un fil de fer (critique du tour 1).
-   <div class="tc tc--lignes">
-     <p class="tc__marque">[TEXTE CLIENT]</p>
-     <span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span>
-     <p class="tc__intention">Intention · environ 25 mots</p>
-   </div> */
+
 .tc.tc--lignes {
   --tc-ligne: rgba(1, 51, 52, .13);
   padding: 0; border: 0; background: none; border-radius: 0;
@@ -408,7 +378,7 @@ strong, b { font-weight: var(--fw-medium); }
 .theme-dark .tc.tc--lignes, .card--negatif .tc.tc--lignes, .appel .tc.tc--lignes { --tc-ligne: rgba(255, 255, 255, .2); background: none; }
 .theme-accent .tc.tc--lignes { --tc-ligne: rgba(1, 51, 52, .22); background: none; }
 
-/* Marques en ligne : [CHIFFRE CLIENT], [TARIF À METTRE À JOUR PAR LE CLIENT], [À CONFIRMER] */
+/* Marques en ligne (texte ou valeur à fournir) */
 .marque {
   display: inline-block;
   padding: .1em .6em;
@@ -420,68 +390,6 @@ strong, b { font-weight: var(--fw-medium); }
   line-height: 1.5;
   white-space: normal;
 }
-
-/* Note interne : destinée à Ilias ou à Frédéric, visible mais discrète */
-.note-interne {
-  display: flow-root;           /* bloc : plusieurs paragraphes ou une liste s'empilent normalement */
-  margin-block: var(--sp-4);
-  padding: .8rem 1rem;
-  border-radius: var(--r-sm);
-  background: #FFF8E1;
-  border: 1px solid #E8D9A6;
-  color: #3E3A2A;               /* 11.4:1 sur #FFF8E1 */
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  max-width: var(--measure);
-}
-.note-interne::before {
-  content: "Note interne";
-  flex: none;
-  padding: .1em .6em;
-  border-radius: var(--r-pill);
-  background: #3E3A2A;
-  color: #FFF8E1;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: .04em;
-  white-space: nowrap;
-  float: left;
-  margin: .1em .75rem .25rem 0;
-}
-.note-interne > * + * { margin-top: .5rem; }
-.note-interne ul, .note-interne ol { padding-left: 1.2rem; list-style: disc; }
-.note-interne a { color: inherit; }
-.note-interne .marque { color: inherit; display: inline; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }  /* marque longue : pas d'ovale sur deux lignes */
-.notes-masquees .note-interne { display: none !important; }
-/* Note repliée par main.js : une pastille qui se déplie (n'allonge pas la section) */
-.note-interne:has(> .note-interne__bascule)::before { content: none; }
-.note-interne__bascule {
-  display: inline-flex; align-items: center; gap: .4em;
-  float: left;
-  margin: .1em .75rem .25rem 0;
-  padding: .1em .7em;
-  border: 1px solid #E8D9A6;
-  border-radius: var(--r-pill);
-  background: #3E3A2A;
-  color: #FFF8E1;               /* 11.4:1 */
-  font: inherit;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: .04em;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.note-interne__bascule::after { content: "+"; font-weight: var(--fw-semibold); }
-.note-interne__bascule[aria-expanded="true"]::after { content: "\2212"; }
-.note-interne__corps { display: block; }
-.note-interne__corps > * + * { margin-top: .5rem; }
-.note-interne--repliee {
-  display: block; width: fit-content;
-  padding: 0; margin-block: var(--sp-2);
-  background: none; border: 0;
-}
-.note-interne--repliee .note-interne__bascule { float: none; margin: 0; }
-.note-interne--repliee .note-interne__corps { display: none; }
 /* Sans JavaScript, la surcouche n'existe pas : le bouton d'en-tête cède la place
    au lien de repli (noscript) vers la page Contact ; les autres déclencheurs sont masqués. */
 html:not(.js) button[data-commande-cecb] { display: none !important; }
@@ -572,7 +480,10 @@ html:not(.js) button[data-commande-cecb] { display: none !important; }
   .entete__menu-btn { order: 3; }
   .nav {
     position: fixed; z-index: 49;
-    top: var(--header-h); left: 0; right: 0; bottom: 0;
+    top: var(--header-h); left: 0; right: 0; bottom: auto;
+    /* Le filtre de l'en-tête en fait le repère du menu fixe : la hauteur se donne donc explicitement (bandeau préversion compris). */
+    height: calc(100vh - var(--header-h) - 4.5rem);
+    height: calc(100dvh - var(--header-h) - 4.5rem);
     margin: 0;
     padding: var(--sp-5) var(--gutter) var(--sp-7);
     background: var(--c-white);
@@ -626,10 +537,6 @@ html:not(.js) button[data-commande-cecb] { display: none !important; }
   .page-hero__dessin { justify-self: start; max-width: 300px; }
 }
 
-/* ---------- 14. Dessins (SVG au trait, D3) ----------
-   Fichiers : assets/img/dessins/*.svg (trait #013334) et dessins/blanc/*.svg (négatif).
-   En <img> : <img class="dessin" src="assets/img/dessins/maison.svg" alt="">.
-   En SVG en ligne : <svg class="dessin">…</svg> ; le trait suit --dessin-trait. */
 .dessin { width: 100%; height: auto; color: var(--dessin-trait); }
 svg.dessin { stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 svg.dessin .acc { stroke: var(--c-accent); }
@@ -718,9 +625,9 @@ svg.dessin .leger { opacity: .45; }
 }
 @media (max-width: 1023px) {
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .steps > li { padding: 0 0 var(--sp-6) 4.5rem; min-height: 3.25rem; }
+  .steps > li { padding: 0 0 var(--sp-6) 4.5rem; min-height: calc(3.25rem + var(--sp-6)); }
   .steps > li::after { top: 3.25rem; bottom: 0; left: 1.6rem; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--c-accent) 0 8px, transparent 8px 14px); }
-  .steps > li:last-child { padding-bottom: 0; }
+  .steps > li:last-child { padding-bottom: 0; min-height: 3.25rem; }
 }
 
 /* ---------- 18. Accordéon (FAQ) : <details class="accordeon"> ---------- */
@@ -890,7 +797,7 @@ svg.dessin .leger { opacity: .45; }
 .appel__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
 .appel h2 { font-size: var(--fs-xl); }
 .appel p { color: var(--c-ink-soft); margin-top: var(--sp-3); }
-@media (max-width: 767px) { .appel { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { .appel { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 22. Apparition au défilement ---------- */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
@@ -1068,9 +975,8 @@ html.cmd-ouverte { overflow: hidden; }
 /* Cibles des liens d'évitement : pas de contour au focus programmatique */
 main:focus, .pied:focus { outline: none; }
 
-/* ---------- 27. Composants partagés (remontés des pages, passe de cohérence) ---------- */
+/* ---------- 27. Composants partagés (communs à plusieurs pages) ---------- */
 
-/* Gabarit [TEXTE CLIENT] pleine largeur quand il est posé dans un conteneur */
 :is(.card, .steps, .accordeon__corps, .duo, .faq, .fiche) .tc { max-width: none; }
 .steps__texte .tc { margin-top: var(--sp-3); }
 
@@ -1116,13 +1022,12 @@ main:focus, .pied:focus { outline: none; }
 .cadre-photo figcaption { font-size: var(--fs-sm); color: var(--c-ink-2); }
 .cadre-photo figcaption .marque { color: var(--c-ink); margin-right: .4em; }
 
-/* Bandeau « Texte à écrire par Frédéric » (article et pages à rédiger) */
 .bandeau-redaction { display: flex; gap: var(--sp-4); align-items: flex-start; margin-bottom: var(--sp-6); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-md); background: var(--c-ink); color: var(--c-white); max-width: 880px; }
 .bandeau-redaction__ico { width: 28px; height: 28px; flex: none; color: var(--c-accent); margin-top: .1rem; }
 .bandeau-redaction strong { color: var(--c-accent); }
 
-/* ---------- 30. Écrans courts (261204) : une section, un écran, avec 24 px de marge ----------
-   Mesuré : 1440 x 900 (utile 828) et 1280 x 800 (utile 728). Valeurs en svh pour
+/* ---------- 30. Écrans courts : une section, un écran, avec 24 px de marge ----------
+   Cibles : 1440 x 900 (utile 828) et 1280 x 800 (utile 728). Valeurs en svh pour
    suivre la hauteur de la fenêtre ; au-dessus de 1000 px de haut, rien ne change.
    Sous 780 px de haut, les crans sont coupés (repli propre, page qui défile librement). */
 @media (min-width: 1024px) and (min-height: 780px) and (max-height: 999px) {
@@ -1156,10 +1061,6 @@ main:focus, .pied:focus { outline: none; }
   main.crans .accueil-cas__temps .tc__cible { display: none; }
 }
 
-/* ---------- 31. Marques et gabarits discrets (261204) ----------
-   Un gabarit [TEXTE CLIENT] reste lisible et dit ce qu'il attend, mais ne passe jamais
-   avant le titre : trait fin, hachure presque invisible, puce sans aplat, légende en
-   texte secondaire. Les marques restent toutes dans le HTML (rien n'est retiré). */
 .tc {
   border: 1px dashed var(--c-line-strong);
   background:
@@ -1190,10 +1091,7 @@ main:focus, .pied:focus { outline: none; }
 .theme-accent .tc__marque, .theme-accent .tc__intention { color: var(--c-ink); }
 .marque { border-width: 1px; font-weight: var(--fw-regular); }
 
-/* ---------- 32. Texte provisoire (261204) ----------
-   Brouillon court écrit par Caractère pour que la page se lise comme un site.
-   Toujours précédé de la puce « Provisoire », jamais présenté comme final ;
-   Frédéric le remplace par son texte. Même taille que le contenu réel, jamais plus fort. */
+/* ---------- 32. Texte provisoire ---------- */
 .provisoire { color: var(--fg-muted); }
 .provisoire__marque {
   display: inline-block;
@@ -1209,11 +1107,11 @@ main:focus, .pied:focus { outline: none; }
 }
 .theme-dark .provisoire, .card--negatif .provisoire { color: var(--c-ink-soft); }
 
-/* ---------- 33. Corrections après vérification (261204) ---------- */
-/* KO 3 : cadres des gabarits à lignes : coins arrondis comme le reste du site (D4). */
+/* ---------- 33. Corrections de rendu ---------- */
+
 .tc.tc--lignes { border-radius: var(--r-md); }
 
-/* KO 2 : titres des quatre prestations sur une seule ligne dès 1180 px de large
+/* Titres des quatre prestations sur une seule ligne dès 1180 px de large
    (le plus long, « Rénovation énergétique », tient dans la carte) ; en dessous,
    deux lignes réservées pour que texte et bouton restent alignés. */
 @media (min-width: 1024px) {
@@ -1223,7 +1121,7 @@ main:focus, .pied:focus { outline: none; }
   .accueil-prestations .card__titre { font-size: var(--fs-lg); min-height: calc(2 * 1.25em); }
 }
 
-/* KO 1 : cibles tactiles d'au moins 44 px sur petit écran (zone cliquable, pas forcément le visuel).
+/* Cibles tactiles d'au moins 44 px sur petit écran (zone cliquable, pas forcément le visuel).
    Marges négatives là où la mise en page ne doit pas grandir. */
 @media (max-width: 767px) {
   .btn--petit, .entete__cta { min-height: 44px; }
@@ -1241,15 +1139,22 @@ main:focus, .pied:focus { outline: none; }
   .choix input::before { content: ""; grid-area: 1 / 1; width: 1.25rem; height: 1.25rem; border: 2px solid var(--c-ink); border-radius: 50%; background: var(--c-white); }
   .choix input[type="checkbox"]::before { border-radius: 6px; }
   .choix input:checked::before { background: var(--c-ink); }
+  .choix input:checked { background: none; }
   .choix input::after { grid-area: 1 / 1; }
-  /* Reprise du 05.12 : pastille « Note interne » (notes affichées) : zone cliquable de 44 px,
-     visuel inchangé (bordure transparente, épaisse en haut et en bas, filet repris en ombre interne). */
-  .note-interne__bascule { border-color: transparent; border-block-width: 11px; background-clip: padding-box; box-shadow: inset 0 0 0 1px #E8D9A6; margin-block: calc(.1em - 10px) calc(.25rem - 10px); }
-  .note-interne--repliee .note-interne__bascule { margin-block: -10px; }
 }
 
-/* Texte repris du site actuel (publié par le client) : remplace un bloc .tc.
-   <div class="repris"><p>texte mot pour mot</p><p class="repris__note">Repris du site actuel, à valider.</p></div> */
+/* Bandeau « préversion » (toutes les pages) */
+.bandeau-previsualisation {
+  background: var(--c-ink); color: var(--c-white);
+  text-align: center;
+  padding: .5rem var(--gutter);
+  font: var(--fw-semibold) .9rem/1.4 var(--font);
+}
+
+/* Texte repris du site actuel : remplace un bloc .tc, texte mot pour mot. */
 .repris { margin: var(--sp-3) 0; }
 .repris > p { margin: 0 0 var(--sp-2); }
 .repris__note { font-size: var(--fs-xs); font-style: italic; }
+
+/* Marques dans un titre : plus discrètes, jamais retirées */
+:is(h1, h2, h3, h4) .marque { font-size: max(.75rem, .45em); font-weight: var(--fw-regular); vertical-align: middle; padding: .05em .5em; }
