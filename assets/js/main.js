@@ -279,7 +279,7 @@
       root.classList.toggle("curseur-crayon", actif);
       if (btn) {
         btn.setAttribute("aria-pressed", actif ? "true" : "false");
-        btn.textContent = actif ? "Curseur crayon : désactiver" : "Curseur crayon : activer";
+        btn.textContent = actif ? "Curseur crayon\u00A0: désactiver" : "Curseur crayon\u00A0: activer";
       }
     }
     appliquer();

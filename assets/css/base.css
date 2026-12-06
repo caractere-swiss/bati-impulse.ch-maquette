@@ -450,6 +450,11 @@ html:not(.js) button[data-commande-cecb] { display: none !important; }
   box-shadow: var(--shadow-2);
 }
 .nav__sous-liste a { display: flex; width: 100%; border-radius: var(--r-sm); padding: .7em 1em; font-size: var(--fs-base); }
+/* Sans JavaScript, sur grand écran : la liste Services s'ouvre au survol ou au focus, elle ne reste pas posée sur le titre de la page. */
+@media (min-width: 1100px) {
+  html:not(.js) .nav__sous-liste { display: none; }
+  html:not(.js) .nav__sous:hover .nav__sous-liste, html:not(.js) .nav__sous:focus-within .nav__sous-liste { display: block; }
+}
 .nav__sous-liste a:focus-visible { border-radius: var(--r-sm); }
 .nav__note { display: block; padding: .5em 1em .25em; font-size: var(--fs-xs); color: var(--c-ink-2); }
 
@@ -491,6 +496,12 @@ html:not(.js) button[data-commande-cecb] { display: none !important; }
     overscroll-behavior: contain;
   }
   .js .nav:not(.is-ouvert) { display: none; }
+  /* Sans JavaScript : le bouton ne ferait rien, le menu reste une simple liste dans la page. */
+  html:not(.js) .entete__menu-btn { display: none; }
+  html:not(.js) .entete { position: static; height: auto; }
+  html:not(.js) .entete__in { height: auto; flex-wrap: wrap; padding-block: var(--sp-3); }
+  html:not(.js) .nav { position: static; display: block; order: 4; flex: 1 0 100%; height: auto; overflow: visible; padding: 0; background: transparent; }
+  html:not(.js) .nav a, html:not(.js) .nav__sous-btn { min-height: 44px; }
   .nav__liste { flex-direction: column; align-items: stretch; gap: .25rem; }
   .nav a, .nav__sous-btn { width: 100%; justify-content: space-between; font-size: var(--fs-md); min-height: 52px; padding: .6em 1em; }
   .nav__sous-liste { position: static; min-width: 0; box-shadow: none; border: 0; padding: 0 0 .5rem 1rem; background: transparent; }

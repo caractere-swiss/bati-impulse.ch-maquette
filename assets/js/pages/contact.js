@@ -32,7 +32,7 @@
     if (!mail.value.trim()) { poser(mail, "ct-err-courriel", "Indiquez votre adresse de courriel."); erreurs.push(mail); }
     else if (!/^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(mail.value.trim())) { poser(mail, "ct-err-courriel", "L'adresse semble incomplète, par exemple il manque le @ ou le domaine."); erreurs.push(mail); }
     var tel = $("ct-tel");
-    if (tel && tel.value.trim() && !(/^\+?[0-9][0-9 ().\/-]{5,}$/.test(tel.value.trim()) && tel.value.replace(/\D/g, "").length >= 9)) { poser(tel, "ct-err-tel", "Le numéro semble incomplet. Exemple : 027 000 00 00."); erreurs.push(tel); }
+    if (tel && tel.value.trim() && !(/^\+?[0-9][0-9 ().\/-]{5,}$/.test(tel.value.trim()) && tel.value.replace(/\D/g, "").length >= 9)) { poser(tel, "ct-err-tel", "Le numéro semble incomplet. Exemple\u00A0: 027 000 00 00."); erreurs.push(tel); }
     if (!objet.value) { poser(objet, "ct-err-objet", "Choisissez l'objet de votre message."); erreurs.push(objet); }
     if (!profil) { poser(groupeProfil, "ct-err-profil", "Indiquez si vous êtes un particulier ou un professionnel."); erreurs.push(form.querySelector("input[name=profil]")); }
     if (!msg.value.trim()) { poser(msg, "ct-err-message", "Écrivez votre message."); erreurs.push(msg); }
