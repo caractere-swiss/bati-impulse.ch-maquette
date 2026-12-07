@@ -291,10 +291,9 @@
     });
   }
 
-  /* Curseur « flux » : une traînée verte douce, en ondes, qui suit la souris puis s'efface
-     d'elle-même (écho aux vagues du logo). Ni étincelles ni anneau : à l'arrêt, plus rien
-     n'est dessiné. Seulement souris ou trackpad (pointer: fine), jamais en mouvement réduit ;
-     aucun effet sans JavaScript. Pose un canevas sans événement. */
+  /* Curseur « énergie » : halo vert qui suit la souris et étincelles qui s'en détachent.
+     Repris du premier concept (2607). Seulement souris ou trackpad (pointer: fine),
+     jamais en mouvement réduit ; aucun effet sans JavaScript. Pose un canevas sans événement. */
   function initCurseurEnergie() {
     if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
     var mqR = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -313,51 +312,53 @@
     }
     taille();
     window.addEventListener("resize", taille, { passive: true });
-    var VERT = "16,199,110", DUREE = 1300, pts = [], tourne = false, lx = null, ly = null;
+    var mx = -100, my = -100, pmx = -100, pmy = -100, rx = -100, ry = -100;
+    var actif = false, tourne = false, parts = [], VERT = "16,199,110";
     function surMouvement(e) {
-      var nx = e.clientX, ny = e.clientY, now = performance.now();
-      if (lx !== null && Math.abs(nx - lx) + Math.abs(ny - ly) < 3) return;
-      lx = nx; ly = ny;
-      pts.push({ x: nx, y: ny, t: now });
-      if (pts.length > 70) pts.shift();
-      if (!tourne) { tourne = true; window.requestAnimationFrame(pas); }
-    }
-    function pas(now) {
-      ctx.clearRect(0, 0, W, H);
-      while (pts.length && now - pts[0].t > DUREE) pts.shift();
-      if (mqR.matches) pts.length = 0;
-      if (!pts.length) { tourne = false; return; }
-      if (pts.length < 3) { window.requestAnimationFrame(pas); return; }
-      var n = pts.length, i, v, q = [];
-      // positions décalées sur la normale locale, en ondes de phase opposée
-      for (v = 0; v < 2; v++) {
-        q[v] = [];
-        for (i = 0; i < n; i++) {
-          var p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n - 1, i + 1)];
-          var dx = p1.x - p0.x, dy = p1.y - p0.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          var vie = Math.max(0, 1 - (now - pts[i].t) / DUREE);
-          var o = Math.sin(now / 500 + i * 0.42 + v * Math.PI) * 5.5 * vie;
-          q[v].push({ x: pts[i].x - dy / d * o, y: pts[i].y + dx / d * o, vie: vie });
-        }
+      var nx = e.clientX, ny = e.clientY;
+      if (!actif) { actif = true; rx = nx; ry = ny; pmx = nx; pmy = ny; }
+      var dx = nx - pmx, dy = ny - pmy, sp = Math.sqrt(dx * dx + dy * dy);
+      pmx = mx; pmy = my; mx = nx; my = ny;
+      var n = Math.min(7, Math.floor(sp / 5));
+      for (var i = 0; i < n; i++) {
+        var a = Math.atan2(dy, dx) + Math.PI + (Math.random() - 0.5) * 1.3;
+        var v = Math.random() * 1.4 + 0.4 + sp * 0.035;
+        parts.push({ x: nx + (Math.random() - 0.5) * 7, y: ny + (Math.random() - 0.5) * 7,
+          vx: Math.cos(a) * v, vy: Math.sin(a) * v, vie: 1, r: Math.random() * 2 + 1 });
       }
+      demarrer();
+    }
+    function demarrer() { if (!tourne) { tourne = true; window.requestAnimationFrame(pas); } }
+    function pas() {
+      if (mqR.matches) { ctx.clearRect(0, 0, W, H); tourne = false; return; }
+      ctx.clearRect(0, 0, W, H);
+      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
       ctx.save();
-      ctx.lineCap = "butt"; ctx.lineJoin = "round";
-      for (v = 0; v < 2; v++) {
-        var c = q[v];
-        for (i = 1; i < n - 1; i++) {
-          var vi = c[i].vie; if (vi <= 0.02) continue;
-          var ax = (c[i - 1].x + c[i].x) / 2, ay = (c[i - 1].y + c[i].y) / 2;
-          var bx = (c[i].x + c[i + 1].x) / 2, by = (c[i].y + c[i + 1].y) / 2;
-          ctx.strokeStyle = "rgba(" + VERT + "," + (0.2 * vi * vi).toFixed(3) + ")";
-          ctx.lineWidth = 0.6 + 2.2 * vi;
-          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(c[i].x, c[i].y, bx, by); ctx.stroke();
-        }
+      ctx.globalCompositeOperation = "lighter";
+      if (actif) {
+        var g = ctx.createRadialGradient(rx, ry, 0, rx, ry, 30);
+        g.addColorStop(0, "rgba(" + VERT + ",0.26)");
+        g.addColorStop(1, "rgba(" + VERT + ",0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(rx, ry, 30, 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = "rgba(" + VERT + ",0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(mx, my, 5.5, 0, 6.2832); ctx.stroke();
+      }
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var q = parts[i];
+        q.x += q.vx; q.y += q.vy; q.vx *= 0.92; q.vy *= 0.92; q.vy += 0.03; q.vie -= 0.045;
+        if (q.vie <= 0) { parts.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, q.vie);
+        ctx.fillStyle = "rgba(" + VERT + ",1)";
+        ctx.beginPath(); ctx.arc(q.x, q.y, q.r * q.vie, 0, 6.2832); ctx.fill();
       }
       ctx.restore();
-      window.requestAnimationFrame(pas);
+      ctx.globalAlpha = 1;
+      if (actif || parts.length) window.requestAnimationFrame(pas); else tourne = false;
     }
     window.addEventListener("mousemove", surMouvement, { passive: true });
-    doc.addEventListener("mouseleave", function () { pts.length = 0; lx = null; });
+    doc.addEventListener("mouseleave", function () { actif = false; });
   }
 
   function initCrans() {
