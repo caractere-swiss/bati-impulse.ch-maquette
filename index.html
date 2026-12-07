@@ -19,7 +19,7 @@
   <script src="assets/js/pages/accueil.js" defer></script>
 </head>
 <body>
-  <div class="bandeau-previsualisation" role="note">Préversion de travail&nbsp;: textes et dessins provisoires, non validés par le client.</div>
+  <div class="bandeau-previsualisation" role="region" aria-label="Version de travail">Version de travail&nbsp;: textes et dessins provisoires, non validés par le client.</div>
 <div class="evitement">
     <a href="#contenu">Aller au contenu</a>
     <a href="#pied">Aller au pied de page</a>
@@ -157,14 +157,14 @@
         </div>
         <div class="grille grille--2">
           <article class="card card--lien accueil-parcours reveal">
-            <img class="card__dessin" src="assets/img/dessins/maison.svg" alt="" width="400" height="300">
+            <img class="card__dessin" src="assets/img/dessins/maison.svg" alt="" width="400" height="300" loading="lazy" decoding="async">
             <p class="surtitre mb-0">Villas et propriétaires</p>
             <h3 class="card__titre"><a class="card__lien" href="particuliers.html">Particuliers</a></h3>
             <p class="card__texte provisoire">Vous voulez savoir où en est votre maison ou votre appartement, puis quoi faire ensuite.</p>
             <p class="card__pied"><span class="lien-fleche">Parcours particuliers</span></p>
           </article>
           <article class="card card--lien card--negatif accueil-parcours reveal" data-delai="1">
-            <img class="card__dessin" src="assets/img/dessins/blanc/immeuble.svg" alt="" width="400" height="300">
+            <img class="card__dessin" src="assets/img/dessins/blanc/immeuble.svg" alt="" width="400" height="300" loading="lazy" decoding="async">
             <p class="surtitre mb-0">Régies, PPE, copropriétés, architectes</p>
             <h3 class="card__titre"><a class="card__lien" href="professionnels.html">Professionnels</a></h3>
             <p class="card__texte provisoire">Vous gérez des immeubles et devez planifier, informer et décider à plusieurs.</p>
@@ -320,7 +320,7 @@
         <div class="accueil-cas">
           <div class="accueil-cas__fiche">
             <div class="dessin-cadre accueil-cas__visuel">
-              <img class="dessin" src="assets/img/dessins/pg-carnet.svg" alt="" width="400" height="300">
+              <img class="dessin" src="assets/img/dessins/pg-carnet.svg" alt="" width="400" height="300" loading="lazy" decoding="async">
               <p class="petit"><span class="marque">[PHOTO À ORGANISER]</span> Dessin du bâtiment ou image de drone du chantier réel.</p>
             </div>
             <p class="accueil-cas__suite">La fiche du dossier (type de bâtiment, lieu, prestations mobilisées) se lit dans Ressources.</p>
@@ -366,25 +366,25 @@
         </div>
         <div class="logos-rot" data-par="4" data-intervalle="5000">
           <ul class="logos-rot__liste" aria-live="off">
-            <li class="logos-rot__item"><img src="assets/img/partenaire-ic-groupe.png" alt="IC Groupe" width="2650" height="598"></li>
-            <li class="logos-rot__item"><img src="assets/img/partenaire-r2a.png" alt="R2A architectes" width="867" height="585"></li>
-            <li class="logos-rot__item logos-rot__item--compact"><img src="assets/img/partenaire-lugrin-immobilier.jpg" alt="Jacques Lugrin SA, gérance immobilière" width="600" height="472"></li>
-            <li class="logos-rot__item"><img src="assets/img/partenaire-honei.png" alt="Honei" width="2048" height="931"></li>
+            <li class="logos-rot__item"><img src="assets/img/partenaire-ic-groupe.png" alt="IC Groupe" width="460" height="104" loading="lazy" decoding="async"></li>
+            <li class="logos-rot__item"><img src="assets/img/partenaire-r2a.png" alt="R2A architectes" width="220" height="148" loading="lazy" decoding="async"></li>
+            <li class="logos-rot__item logos-rot__item--compact"><img src="assets/img/partenaire-lugrin-immobilier.jpg" alt="Jacques Lugrin SA, gérance immobilière" width="300" height="236" loading="lazy" decoding="async"></li>
+            <li class="logos-rot__item"><img src="assets/img/partenaire-honei.png" alt="Honei" width="260" height="118" loading="lazy" decoding="async"></li>
           </ul>
         </div>
         <div class="section__tete mt-6"><h3 id="agrements-titre" class="h3">Les labels avec lesquels nous travaillons</h3></div>
         <ul class="grille grille--3 accueil-agrements">
           <li class="card reveal">
-            <div class="accueil-agrements__logo"><img src="assets/img/cecb-logo-fr.svg" alt="CECB, expert accrédité" width="300" height="98"></div>
+            <div class="accueil-agrements__logo"><img src="assets/img/cecb-logo-fr.svg" alt="CECB, expert accrédité" width="300" height="98" loading="lazy" decoding="async"></div>
             <h3 class="card__titre">Expert CECB</h3>
           </li>
           <li class="card reveal" data-delai="1">
-            <div class="accueil-agrements__logo"><img src="assets/img/minergie-logo.svg" alt="MINERGIE" width="234" height="67"></div>
+            <div class="accueil-agrements__logo"><img src="assets/img/minergie-logo.svg" alt="MINERGIE" width="234" height="67" loading="lazy" decoding="async"></div>
             <h3 class="card__titre">Partenaire certifié MINERGIE</h3>
             <p class="accueil-agrements__texte">En tant que partenaire certifié MINERGIE, Bâti Impulse est reconnu pour ses solutions énergétiques durables et efficaces, assurant à votre bâtiment une performance énergétique de premier plan.</p>
           </li>
           <li class="card reveal" data-delai="2">
-            <div class="accueil-agrements__logo"><img src="assets/img/chauffez-renouvelable-logo.svg" alt="" width="300" height="24"></div>
+            <div class="accueil-agrements__logo"><img src="assets/img/chauffez-renouvelable-logo.svg" alt="" width="300" height="24" loading="lazy" decoding="async"></div>
             <h3 class="card__titre">Chauffez renouvelable</h3>
           </li>
         </ul>
@@ -402,7 +402,7 @@
         </div>
         <div class="accueil-ressources">
           <article class="card card--lien card--negatif accueil-ressources__vedette reveal">
-            <img class="card__dessin" src="assets/img/dessins/blanc/pg-plan-deroule.svg" alt="" width="400" height="300">
+            <img class="card__dessin" src="assets/img/dessins/blanc/pg-plan-deroule.svg" alt="" width="400" height="300" loading="lazy" decoding="async">
             <p class="rangee"><span class="badge badge--accent">Article permanent</span><span class="badge">Article à paraître</span></p>
             <h3 class="card__titre accueil-ressources__titre"><a class="card__lien" href="article-loi-energie-2025.html">Loi sur l'énergie&nbsp;: ce qui change depuis le 1er janvier 2025</a></h3>
             <div class="tc tc--lignes" data-mots="20"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">En une phrase&nbsp;: pourquoi cette loi concerne tout propriétaire en Valais. · environ 20 mots</p></div>
@@ -443,7 +443,7 @@
     <div class="wrap">
       <div class="pied__grille">
         <div>
-          <a class="pied__logo" href="index.html"><img src="assets/img/bati-impulse-logo-blanc.svg" alt="Bâti Impulse, accueil" width="252" height="108"></a>
+          <a class="pied__logo" href="index.html"><img src="assets/img/bati-impulse-logo-blanc.svg" alt="Bâti Impulse, accueil" width="252" height="108" loading="lazy" decoding="async"></a>
           <p class="pied__accroche">Certificats énergétiques et rénovation du bâtiment, Sion (Valais).</p>
         </div>
         <div>
@@ -475,9 +475,9 @@
         <div>
           <h2 class="pied__titre">Certifications</h2>
           <ul class="pied__certifs">
-            <li class="pied__certif"><img src="assets/img/cecb-logo-fr.svg" alt="CECB, expert accrédité" width="300" height="98"></li>
-            <li class="pied__certif"><img src="assets/img/minergie-logo.svg" alt="MINERGIE, partenaire certifié" width="234" height="67"></li>
-            <li class="pied__certif"><img src="assets/img/chauffez-renouvelable-logo.svg" alt="Chauffez renouvelable" width="300" height="24"></li>
+            <li class="pied__certif"><img src="assets/img/cecb-logo-fr.svg" alt="CECB, expert accrédité" width="300" height="98" loading="lazy" decoding="async"></li>
+            <li class="pied__certif"><img src="assets/img/minergie-logo.svg" alt="MINERGIE, partenaire certifié" width="234" height="67" loading="lazy" decoding="async"></li>
+            <li class="pied__certif"><img src="assets/img/chauffez-renouvelable-logo.svg" alt="Chauffez renouvelable" width="300" height="24" loading="lazy" decoding="async"></li>
           </ul>
         </div>
       </div>
@@ -488,7 +488,7 @@
           <li><button type="button" data-commande-cecb>Commander un CECB</button></li>
           <li><button type="button" data-curseur-bascule aria-pressed="false">Curseur crayon&nbsp;: activer</button></li>
         </ul>
-        <p class="pied__maquette">Maquette de proposition, Caractère Communication. Préversion de travail.</p>
+        <p class="pied__maquette">Maquette de proposition, Caractère Communication. Version de travail.</p>
         
       </div>
     </div>

@@ -16,7 +16,7 @@
     "Immeuble collectif (3 à 10 logements)",
     "Immeuble collectif (11 à 20 logements)",
     "Immeuble collectif (21 à 30 logements)",
-    "Immeuble collectif (plus de 31 logements)",
+    "Immeuble collectif (31 logements ou plus)",
     "Autre (bâtiment administratif, école, hôtel, restaurant, commerce)"
   ];
   var SUBVENTION = [
@@ -165,13 +165,14 @@
             '</div>' +
             '<div class="form__ligne">' +
               '<div class="champ">' +
-                '<label class="champ__label" for="cmd-courriel">Adresse électronique</label>' +
+                '<label class="champ__label" for="cmd-courriel">Courriel</label>' +
                 '<input type="email" id="cmd-courriel" name="courriel" autocomplete="email" required aria-describedby="cmd-err-courriel">' +
                 '<p class="champ__erreur" id="cmd-err-courriel"></p>' +
               '</div>' +
               '<div class="champ">' +
                 '<label class="champ__label" for="cmd-tel">Téléphone <span class="champ__facultatif">(facultatif)</span></label>' +
-                '<input type="tel" id="cmd-tel" name="tel" autocomplete="tel">' +
+                '<input type="tel" id="cmd-tel" name="tel" autocomplete="tel" inputmode="tel" aria-describedby="cmd-err-tel">' +
+                '<p class="champ__erreur" id="cmd-err-tel"></p>' +
               '</div>' +
             '</div>' +
             '<div class="champ">' +
@@ -325,8 +326,10 @@
     if (n === 2) {
       var nom = v("#cmd-nom"), mail = v("#cmd-courriel"), robot = v("#cmd-robot");
       if (!nom.value.trim()) erreurs.push([nom, "Indiquez votre nom et votre prénom."]);
-      if (!mail.value.trim()) erreurs.push([mail, "Indiquez votre adresse électronique."]);
-      else if (!/^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(mail.value.trim())) erreurs.push([mail, "L'adresse électronique semble incomplète, par exemple il manque le @ ou le domaine."]);
+      if (!mail.value.trim()) erreurs.push([mail, "Indiquez votre adresse de courriel."]);
+      else if (!/^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(mail.value.trim())) erreurs.push([mail, "L'adresse semble incomplète, par exemple il manque le @ ou le domaine."]);
+      var tel = v("#cmd-tel");
+      if (tel && tel.value.trim() && !(/^\+?[0-9][0-9 ().\/-]{5,}$/.test(tel.value.trim()) && tel.value.replace(/\D/g, "").length >= 9)) erreurs.push([tel, "Le numéro semble incomplet. Exemple\u00A0: 027 000 00 00."]);
       if (!robot.checked) erreurs.push([robot, "Cochez la case pour confirmer que vous n'êtes pas un robot."]);
     }
     Array.prototype.slice.call(s.querySelectorAll("input, select, textarea")).forEach(effacerErreur);
@@ -356,7 +359,7 @@
       ["Surface approximative", d.get("surface") ? d.get("surface") + " m²" : "Non indiquée"],
       ["Vous êtes", d.get("profil")],
       ["Nom", d.get("nom")],
-      ["Adresse électronique", d.get("courriel")],
+      ["Courriel", d.get("courriel")],
       ["Téléphone", d.get("tel") || "Non indiqué"]
     ];
     if (d.get("message")) lignes.push(["Remarque", d.get("message")]);

@@ -109,7 +109,7 @@
   --dessin-trait: var(--c-ink);
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 68.6875em) {
   :root { --header-h: 64px; }
 }
 
