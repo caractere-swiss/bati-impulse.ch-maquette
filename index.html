@@ -149,7 +149,7 @@
       </div>
     </section>
 
-    <section class="section theme-soft" id="parcours" aria-labelledby="parcours-titre">
+    <section class="section theme-light" id="parcours" aria-labelledby="parcours-titre">
       <div class="wrap">
         <div class="section__tete">
           <p class="surtitre">Deux parcours</p>
@@ -161,7 +161,6 @@
             <p class="surtitre mb-0">Villas et propriétaires</p>
             <h3 class="card__titre"><a class="card__lien" href="particuliers.html">Particuliers</a></h3>
             <p class="card__texte provisoire">Vous voulez savoir où en est votre maison ou votre appartement, puis quoi faire ensuite.</p>
-            <div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">À qui s'adresse ce parcours&nbsp;: le propriétaire d'une villa ou d'un appartement qui veut savoir où en est son bâtiment, sans jargon. · environ 25 mots</p></div>
             <p class="card__pied"><span class="lien-fleche">Parcours particuliers</span></p>
           </article>
           <article class="card card--lien card--negatif accueil-parcours reveal" data-delai="1">
@@ -169,24 +168,65 @@
             <p class="surtitre mb-0">Régies, PPE, copropriétés, architectes</p>
             <h3 class="card__titre"><a class="card__lien" href="professionnels.html">Professionnels</a></h3>
             <p class="card__texte provisoire">Vous gérez des immeubles et devez planifier, informer et décider à plusieurs.</p>
-            <div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">À qui s'adresse ce parcours&nbsp;: régies, PPE et architectes qui gèrent des immeubles et doivent planifier, informer, décider à plusieurs. · environ 25 mots</p></div>
             <p class="card__pied"><span class="lien-fleche">Parcours professionnels</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section theme-light" id="etapes" aria-labelledby="etapes-titre">
+    <section class="section theme-dark batiment" id="batiment" aria-labelledby="batiment-titre">
+      <div class="wrap batiment__grille">
+        <div class="batiment__texte">
+          <p class="surtitre">Vue d'ensemble</p>
+          <h2 id="batiment-titre">Un bâtiment, quatre services.</h2>
+          <p class="chapeau">Choisissez dans la liste la prestation qui vous concerne.</p>
+          <ul class="batiment__liste">
+            <li class="batiment__item" data-i="0"><a href="justificatif-thermique.html"><span class="batiment__num" aria-hidden="true">01</span><span class="batiment__nom">Justificatif thermique</span><span class="batiment__phrase">Le calcul de performance exigé à l'appui d'une demande d'autorisation.</span></a></li>
+            <li class="batiment__item" data-i="1"><a href="cecb.html"><span class="batiment__num" aria-hidden="true">02</span><span class="batiment__nom">CECB / CECB Plus</span><span class="batiment__phrase">Le certificat énergétique cantonal, avec ou sans rapport de conseil.</span></a></li>
+            <li class="batiment__item" data-i="2"><a href="renovation-pilotage.html#renovation"><span class="batiment__num" aria-hidden="true">03</span><span class="batiment__nom">Rénovation énergétique</span><span class="batiment__phrase">Le choix des travaux et leur ordre, à partir du bâtiment.</span></a></li>
+            <li class="batiment__item" data-i="3"><a href="renovation-pilotage.html#pilotage"><span class="batiment__num" aria-hidden="true">04</span><span class="batiment__nom">Pilotage de travaux</span><span class="batiment__phrase">La conduite du chantier, du cahier des charges à la réception.</span></a></li>
+          </ul>
+        </div>
+        <div class="batiment__scene">
+          <svg class="batiment__svg" viewBox="0 0 460 540" aria-hidden="true" focusable="false">
+            <line class="batiment__sol" x1="40" y1="490" x2="420" y2="490"/>
+            <g class="batiment__toit"><rect x="150" y="48" width="160" height="12"/><line x1="182" y1="48" x2="182" y2="60"/><line x1="214" y1="48" x2="214" y2="60"/><line x1="246" y1="48" x2="246" y2="60"/><line x1="278" y1="48" x2="278" y2="60"/></g>
+              <a class="etage e0" href="justificatif-thermique.html" data-i="0" aria-label="Justificatif thermique">
+                <rect class="etage__dalle" x="140" y="70" width="180" height="100"/>
+                <rect class="etage__fen" x="160" y="98" width="34" height="44"/>
+                <rect class="etage__fen" x="213" y="98" width="34" height="44"/>
+                <rect class="etage__fen" x="266" y="98" width="34" height="44"/>
+              </a>
+              <a class="etage e1" href="cecb.html" data-i="1" aria-label="CECB et CECB Plus">
+                <rect class="etage__dalle" x="140" y="170" width="180" height="100"/>
+                <rect class="etage__fen" x="160" y="198" width="34" height="44"/>
+                <rect class="etage__fen" x="213" y="198" width="34" height="44"/>
+                <rect class="etage__fen" x="266" y="198" width="34" height="44"/>
+              </a>
+              <a class="etage e2" href="renovation-pilotage.html#renovation" data-i="2" aria-label="Rénovation énergétique">
+                <rect class="etage__dalle" x="140" y="270" width="180" height="100"/>
+                <rect class="etage__fen" x="160" y="298" width="34" height="44"/>
+                <rect class="etage__fen" x="213" y="298" width="34" height="44"/>
+                <rect class="etage__fen" x="266" y="298" width="34" height="44"/>
+              </a>
+              <a class="etage e3" href="renovation-pilotage.html#pilotage" data-i="3" aria-label="Pilotage de travaux">
+                <rect class="etage__dalle" x="140" y="370" width="180" height="120"/>
+                <rect class="etage__fen" x="160" y="398" width="34" height="52"/>
+                <rect class="etage__fen" x="266" y="398" width="34" height="52"/>
+                <rect class="etage__porte" x="216" y="430" width="28" height="60"/>
+              </a>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section theme-soft" id="etapes" aria-labelledby="etapes-titre">
       <div class="wrap">
         <div class="accueil-etapes__tete">
           <div class="section__tete mb-0">
             <p class="surtitre">Méthode</p>
             <h2 id="etapes-titre">Quatre étapes, un seul interlocuteur.</h2>
-          </div>
-          <div class="tc mt-4">
-            <p class="tc__marque">[TEXTE CLIENT]</p>
-            <p class="tc__intention">Ce que le propriétaire n'a plus à coordonner&nbsp;: les entreprises, les demandes de subventions, les échéances. Il valide, Bâti Impulse s'occupe du reste. Puis, pour chacune des 4 étapes, une phrase « nous faisons / vous faites » (relevé et accès au bâtiment ; variantes et choix ; subventions, offres et commandes ; chantier et suivi). Ton factuel, sans argument commercial.</p>
-            <p class="tc__cible">Environ 100 mots, dont une phrase par étape</p>
+          <p class="chapeau">Avec Bâti Impulse, profitez d’un accompagnement personnalisé par un interlocuteur unique.</p>
           </div>
         </div>
         <ol class="steps mt-7">
@@ -208,64 +248,66 @@
       </div>
     </section>
 
-    <section class="section theme-soft" id="prestations" aria-labelledby="prestations-titre">
-      <div class="wrap">
-        <div class="section__tete section__tete--ligne">
-          <div>
-            <p class="surtitre">Services</p>
-            <h2 id="prestations-titre">Quatre prestations.</h2>
-          </div>
-          <p class="chapeau">Chaque prestation se prend seule ou s'enchaîne avec les autres.</p>
-        </div>
-        <div class="grille grille--4 accueil-prestations">
-          <article class="card card--lien reveal">
-            <img class="card__dessin" src="assets/img/dessins/certificat.svg" alt="" width="400" height="300">
-            <h3 class="card__titre"><a class="card__lien" href="cecb.html">CECB / CECB Plus</a></h3>
-            <p class="card__texte">Le certificat énergétique cantonal, avec ou sans rapport de conseil.</p>
-            <p class="accueil-prestations__commande"><button type="button" class="btn btn--primary btn--petit accueil-prestations__btn" data-commande-cecb="cecb">Commander en ligne</button></p>
-            <p class="card__pied"><span class="lien-fleche">En savoir plus</span></p>
-          </article>
-          <article class="card card--lien reveal" data-delai="1">
-            <img class="card__dessin" src="assets/img/dessins/justif-dossier.svg" alt="" width="400" height="300">
-            <h3 class="card__titre"><a class="card__lien" href="justificatif-thermique.html">Justificatif thermique</a></h3>
-            <p class="card__texte">Le calcul de performance exigé à l'appui d'une demande d'autorisation.</p>
-            <p class="card__pied"><span class="lien-fleche">En savoir plus</span></p>
-          </article>
-          <article class="card card--lien reveal" data-delai="2">
-            <img class="card__dessin" src="assets/img/dessins/coupe-isolation.svg" alt="" width="400" height="300">
-            <h3 class="card__titre"><a class="card__lien" href="renovation-pilotage.html#renovation">Rénovation énergétique</a></h3>
-            <p class="card__texte">Le choix des travaux et leur ordre, à partir du bâtiment.</p>
-            <p class="card__pied"><span class="lien-fleche">En savoir plus</span></p>
-          </article>
-          <article class="card card--lien reveal" data-delai="3">
-            <img class="card__dessin" src="assets/img/dessins/chantier.svg" alt="" width="400" height="300">
-            <h3 class="card__titre"><a class="card__lien" href="renovation-pilotage.html#pilotage">Pilotage de travaux</a></h3>
-            <p class="card__texte">La conduite du chantier, du cahier des charges à la réception.</p>
-            <p class="card__pied"><span class="lien-fleche">En savoir plus</span></p>
-          </article>
-        </div>
-        
-      </div>
-    </section>
-
-    <section class="section section--serre theme-accent" id="reperes" aria-labelledby="reperes-titre">
+    <section class="section theme-dark resultats-sombre" id="resultats" aria-labelledby="resultats-titre">
       <div class="wrap">
         <div class="section__tete">
-          <p class="surtitre">En quelques repères</p>
-          <h2 id="reperes-titre">Bâti Impulse en quelques repères.</h2>
+          <p class="surtitre">Résultats</p>
+          <h2 id="resultats-titre">Ce que change une rénovation bien menée.</h2>
+          <p class="chapeau">Pour nous, l’assainissement énergétique est une opportunité de valoriser et moderniser votre bien immobilier. En rénovant et en optimisant l’efficacité énergétique, vous augmentez non seulement la valeur de votre bien mais aussi son confort et son attractivité.</p>
         </div>
-        <div class="counts accueil-counts">
-          <p class="count"><span class="count__num" data-count="4">4</span><span class="count__label">prestations</span></p>
-          <p class="count"><span class="count__num" data-count="4">4</span><span class="count__label">étapes</span></p>
-          <p class="count"><span class="count__num" data-count="3">3</span><span class="count__label">certifications et programmes&nbsp;: CECB, MINERGIE, Chauffez renouvelable</span></p>
-          <p class="count count--marque"><span class="count__num"><span class="marque">[CHIFFRE CLIENT]</span></span><span class="count__label">certificats CECB établis depuis l'ouverture</span></p>
-          <p class="count count--marque"><span class="count__num"><span class="marque">[CHIFFRE CLIENT]</span></span><span class="count__label">chantiers suivis</span></p>
+
+        <ul class="res-kpi" role="list">
+          <li class="res-kpi__item"><p class="res-kpi__val" id="res-kpi-conso">−33&nbsp;%</p><p class="res-kpi__lib">consommation d'énergie</p></li>
+          <li class="res-kpi__item"><p class="res-kpi__val" id="res-kpi-co2">−48&nbsp;%</p><p class="res-kpi__lib">émissions de CO₂</p></li>
+          <li class="res-kpi__item"><p class="res-kpi__val">+15&nbsp;%</p><p class="res-kpi__lib">valeur du bien</p></li>
+          <li class="res-kpi__item"><p class="res-kpi__val"><span class="res-kpi__pre">jusqu'à</span> <span class="res-kpi__accent">30&nbsp;%</span></p><p class="res-kpi__lib">de subventions possibles*</p></li>
+        </ul>
+
+        <div class="res-diagrammes" data-res>
+          <div class="res-carte">
+            <p class="res-carte__sur">Classe énergétique · CECB</p>
+            <h3 class="res-carte__titre" id="res-titre-classe" aria-live="polite">De la classe G à la classe E.</h3>
+            <div class="res-echelle" data-res-echelle>
+              <ul class="res-echelle__liste" role="list">
+              <li><button type="button" class="res-rung" data-classe="A" aria-pressed="false" aria-label="Classe A"><span class="res-rung__lettre" style="--bg:#0F7A4F;--fg:#fff">A</span><span class="res-rung__barre" style="--bg:#0F7A4F;width:34%"></span></button></li>
+              <li><button type="button" class="res-rung" data-classe="B" aria-pressed="false" aria-label="Classe B"><span class="res-rung__lettre" style="--bg:#4DB87D;--fg:#013334">B</span><span class="res-rung__barre" style="--bg:#4DB87D;width:44%"></span></button></li>
+              <li><button type="button" class="res-rung" data-classe="C" aria-pressed="false" aria-label="Classe C"><span class="res-rung__lettre" style="--bg:#7CCB93;--fg:#013334">C</span><span class="res-rung__barre" style="--bg:#7CCB93;width:56%"></span></button></li>
+              <li><button type="button" class="res-rung" data-classe="D" aria-pressed="false" aria-label="Classe D"><span class="res-rung__lettre" style="--bg:#E3C46A;--fg:#013334">D</span><span class="res-rung__barre" style="--bg:#E3C46A;width:66%"></span></button></li>
+              <li><button type="button" class="res-rung" data-classe="E" aria-pressed="true" aria-label="Classe E"><span class="res-rung__lettre" style="--bg:#D9873A;--fg:#013334">E</span><span class="res-rung__barre" style="--bg:#D9873A;width:76%"></span></button></li>
+              <li><button type="button" class="res-rung" data-classe="F" aria-pressed="false" aria-label="Classe F"><span class="res-rung__lettre" style="--bg:#E58A5C;--fg:#013334">F</span><span class="res-rung__barre" style="--bg:#E58A5C;width:88%"></span></button></li>
+              <li><button type="button" class="res-rung" data-classe="G" aria-pressed="false" aria-label="Classe G"><span class="res-rung__lettre" style="--bg:#B3402F;--fg:#fff">G</span><span class="res-rung__barre" style="--bg:#B3402F;width:100%"></span></button></li>
+              </ul>
+              <span class="res-repere" data-res-repere aria-hidden="true"><span class="res-repere__etiquette">Après ▸ E</span></span>
+            </div>
+            <p class="res-legende"><span class="res-legende__avant">Avant · G</span><span class="res-legende__filet" aria-hidden="true"></span><span class="res-legende__apres" id="res-legende-apres">Après · E</span></p>
+            <p class="res-aide petit texte-muet">Choisissez une classe ou faites glisser le repère pour simuler.</p>
+          </div>
+
+          <div class="res-carte">
+            <p class="res-carte__sur">Avant / après rénovation</p>
+            <div class="res-mesure">
+              <p class="res-mesure__tete"><span class="res-mesure__nom">Consommation d'énergie</span><span class="res-mesure__unite">kWh/m²·an</span></p>
+              <p class="res-barre"><span class="res-barre__lib">Avant</span><span class="res-barre__piste"><span class="res-barre__rempli res-barre__rempli--avant" style="width:100%"></span></span><span class="res-barre__num">210</span></p>
+              <p class="res-barre res-barre--apres"><span class="res-barre__lib">Après</span><span class="res-barre__piste"><span class="res-barre__rempli" data-res-barre="conso" style="width:66.7%"></span></span><span class="res-barre__num" data-res-num="conso">140</span></p>
+            </div>
+            <div class="res-mesure">
+              <p class="res-mesure__tete"><span class="res-mesure__nom">Émissions de CO₂</span><span class="res-mesure__unite">kg&nbsp;CO₂/m²·an</span></p>
+              <p class="res-barre"><span class="res-barre__lib">Avant</span><span class="res-barre__piste"><span class="res-barre__rempli res-barre__rempli--avant" style="width:100%"></span></span><span class="res-barre__num">63</span></p>
+              <p class="res-barre res-barre--apres"><span class="res-barre__lib">Après</span><span class="res-barre__piste"><span class="res-barre__rempli" data-res-barre="co2" style="width:52.4%"></span></span><span class="res-barre__num" data-res-num="co2">33</span></p>
+            </div>
+            <div class="res-mesure">
+              <p class="res-mesure__tete"><span class="res-mesure__nom">Charges de chauffage</span><span class="res-mesure__unite">indice 100</span></p>
+              <p class="res-barre"><span class="res-barre__lib">Avant</span><span class="res-barre__piste"><span class="res-barre__rempli res-barre__rempli--avant" style="width:100%"></span></span><span class="res-barre__num">100</span></p>
+              <p class="res-barre res-barre--apres"><span class="res-barre__lib">Après</span><span class="res-barre__piste"><span class="res-barre__rempli" data-res-barre="chg" style="width:73%"></span></span><span class="res-barre__num" data-res-num="chg">73</span></p>
+            </div>
+          </div>
         </div>
-        
+
+        <p class="res-note petit texte-muet">* Ordres de grandeur indicatifs pour une rénovation énergétique complète (enveloppe et chauffage) ; les valeurs exactes dépendent de votre bâtiment et de son état. <span class="marque">[SOURCE À CITER]</span> Subventions selon le Programme Bâtiments et les aides cantonales en vigueur, à confirmer selon votre projet. <span class="marque">[CHIFFRE CLIENT]</span></p>
       </div>
     </section>
 
-    <section class="section theme-dark" id="cas" aria-labelledby="cas-titre">
+    <section class="section theme-soft" id="cas" aria-labelledby="cas-titre">
       <div class="wrap">
         <div class="section__tete section__tete--ligne">
           <div>
@@ -278,7 +320,7 @@
         <div class="accueil-cas">
           <div class="accueil-cas__fiche">
             <div class="dessin-cadre accueil-cas__visuel">
-              <img class="dessin" src="assets/img/dessins/blanc/pg-carnet.svg" alt="" width="400" height="300">
+              <img class="dessin" src="assets/img/dessins/pg-carnet.svg" alt="" width="400" height="300">
               <p class="petit"><span class="marque">[PHOTO À ORGANISER]</span> Dessin du bâtiment ou image de drone du chantier réel.</p>
             </div>
             <p class="accueil-cas__suite">La fiche du dossier (type de bâtiment, lieu, prestations mobilisées) se lit dans Ressources.</p>
@@ -316,40 +358,7 @@
       </div>
     </section>
 
-    <section class="section theme-light" id="approche" aria-labelledby="approche-titre">
-      <div class="wrap">
-        <div class="duo duo--texte-large">
-          <div>
-            <div class="section__tete mb-0">
-              <p class="surtitre">Notre manière de travailler</p>
-              <h2 id="approche-titre">Trois choses qui changent le déroulement d'un dossier.</h2>
-            </div>
-            <div class="repris"><p>Pour nous, l’assainissement énergétique est une opportunité de valoriser et moderniser votre bien immobilier.</p><p>En rénovant et en optimisant l’efficacité énergétique, vous augmentez non seulement la valeur de votre bien mais aussi son confort et son attractivité.</p></div>
-            
-          </div>
-          <img class="dessin accueil-approche__dessin" src="assets/img/dessins/pg-entree.svg" alt="" width="400" height="300">
-        </div>
-        <div class="grille grille--3 mt-6">
-          <article class="card card--plein reveal">
-            <span class="card__numero" aria-hidden="true">1</span>
-            <h3 class="card__titre">Pas de dossier à répéter</h3>
-            <div class="repris"><p>Avec Bâti Impulse, profitez d’un accompagnement personnalisé par un interlocuteur unique.</p></div>
-          </article>
-          <article class="card card--plein reveal" data-delai="1">
-            <span class="card__numero" aria-hidden="true">2</span>
-            <h3 class="card__titre">Vous gardez la vue d'ensemble</h3>
-            <div class="tc tc--lignes" data-mots="25"><p class="tc__marque">[TEXTE CLIENT]</p><span class="tc__lignes" aria-hidden="true"><i></i><i></i><i></i></span><p class="tc__intention">Le propriétaire garde la vue d'ensemble, Bâti Impulse coordonne les démarches et les intervenants. · environ 25 mots</p></div>
-          </article>
-          <article class="card card--plein reveal" data-delai="2">
-            <span class="card__numero" aria-hidden="true">3</span>
-            <h3 class="card__titre">Partenaire certifié MINERGIE</h3>
-            <div class="repris"><p>En tant que partenaire certifié MINERGIE, Bâti Impulse est reconnu pour ses solutions énergétiques durables et efficaces, assurant à votre bâtiment une performance énergétique de premier plan.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--serre theme-soft" id="confiance" aria-labelledby="confiance-titre">
+    <section class="section theme-light" id="confiance" aria-labelledby="confiance-titre">
       <div class="wrap">
         <div class="section__tete">
           <p class="surtitre">Partenaires et clients</p>
@@ -357,26 +366,13 @@
         </div>
         <div class="logos-rot" data-par="4" data-intervalle="5000">
           <ul class="logos-rot__liste" aria-live="off">
-            <li class="logos-rot__item"><img src="assets/img/partenaire-ic-groupe.png" alt="IC Groupe" width="2650" height="598" loading="lazy"></li>
-            <li class="logos-rot__item"><img src="assets/img/partenaire-r2a.png" alt="R2A architectes" width="867" height="585" loading="lazy"></li>
-            <li class="logos-rot__item logos-rot__item--vide">[LOGO PARTENAIRE]</li>
-            <li class="logos-rot__item logos-rot__item--vide">[LOGO PARTENAIRE]</li>
-            <li class="logos-rot__item logos-rot__item--compact"><img src="assets/img/partenaire-lugrin-immobilier.jpg" alt="Jacques Lugrin SA, gérance immobilière" width="600" height="472" loading="lazy"></li>
-            <li class="logos-rot__item"><img src="assets/img/partenaire-honei.png" alt="Honei" width="2048" height="931" loading="lazy"></li>
-            <li class="logos-rot__item logos-rot__item--vide">[LOGO PARTENAIRE]</li>
-            <li class="logos-rot__item logos-rot__item--vide">[LOGO PARTENAIRE]</li>
+            <li class="logos-rot__item"><img src="assets/img/partenaire-ic-groupe.png" alt="IC Groupe" width="2650" height="598"></li>
+            <li class="logos-rot__item"><img src="assets/img/partenaire-r2a.png" alt="R2A architectes" width="867" height="585"></li>
+            <li class="logos-rot__item logos-rot__item--compact"><img src="assets/img/partenaire-lugrin-immobilier.jpg" alt="Jacques Lugrin SA, gérance immobilière" width="600" height="472"></li>
+            <li class="logos-rot__item"><img src="assets/img/partenaire-honei.png" alt="Honei" width="2048" height="931"></li>
           </ul>
         </div>
-        
-      </div>
-    </section>
-
-    <section class="section section--serre theme-light" id="agrements" aria-labelledby="agrements-titre">
-      <div class="wrap">
-        <div class="section__tete">
-          <p class="surtitre">Certifications</p>
-          <h2 id="agrements-titre">Les labels avec lesquels nous travaillons.</h2>
-        </div>
+        <div class="section__tete mt-6"><h3 id="agrements-titre" class="h3">Les labels avec lesquels nous travaillons</h3></div>
         <ul class="grille grille--3 accueil-agrements">
           <li class="card reveal">
             <div class="accueil-agrements__logo"><img src="assets/img/cecb-logo-fr.svg" alt="CECB, expert accrédité" width="300" height="98"></div>
@@ -385,13 +381,13 @@
           <li class="card reveal" data-delai="1">
             <div class="accueil-agrements__logo"><img src="assets/img/minergie-logo.svg" alt="MINERGIE" width="234" height="67"></div>
             <h3 class="card__titre">Partenaire certifié MINERGIE</h3>
+            <p class="accueil-agrements__texte">En tant que partenaire certifié MINERGIE, Bâti Impulse est reconnu pour ses solutions énergétiques durables et efficaces, assurant à votre bâtiment une performance énergétique de premier plan.</p>
           </li>
           <li class="card reveal" data-delai="2">
             <div class="accueil-agrements__logo"><img src="assets/img/chauffez-renouvelable-logo.svg" alt="" width="300" height="24"></div>
             <h3 class="card__titre">Chauffez renouvelable</h3>
           </li>
         </ul>
-        
       </div>
     </section>
 
@@ -426,16 +422,12 @@
       </div>
     </section>
 
-    <section class="section section--serre theme-light" id="commander" aria-labelledby="commander-titre">
+    <section class="section section--serre theme-accent" id="commander" aria-labelledby="commander-titre">
       <div class="wrap">
         <div class="appel theme-dark">
           <div>
             <h2 id="commander-titre">Commandez votre CECB en ligne.</h2>
-            <div class="tc tc--court mt-5">
-              <p class="tc__marque">[TEXTE CLIENT]</p>
-              <p class="tc__intention">Comment se passe la commande et ce que vous recevez ensuite (une offre). Mention amicale du délai de réponse, sans slogan ni promesse chiffrée.</p>
-              <p class="tc__cible">Environ 40 mots</p>
-            </div>
+            <p class="chapeau mt-4">Décrivez votre bâtiment en quelques lignes : nous revenons vers vous avec une offre.</p>
           </div>
           <div class="appel__actions">
             <button type="button" class="btn btn--accent btn--grand" data-commande-cecb>Commander un CECB</button>

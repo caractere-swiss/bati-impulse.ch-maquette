@@ -291,7 +291,75 @@
     });
   }
 
-  
+  /* Curseur « flux » : une traînée verte douce, en ondes, qui suit la souris puis s'efface
+     d'elle-même (écho aux vagues du logo). Ni étincelles ni anneau : à l'arrêt, plus rien
+     n'est dessiné. Seulement souris ou trackpad (pointer: fine), jamais en mouvement réduit ;
+     aucun effet sans JavaScript. Pose un canevas sans événement. */
+  function initCurseurEnergie() {
+    if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
+    var mqR = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqR.matches) return;
+    var cv = doc.createElement("canvas");
+    cv.setAttribute("aria-hidden", "true");
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+    doc.body.appendChild(cv);
+    var ctx = cv.getContext("2d");
+    if (!ctx) { cv.remove(); return; }
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0;
+    function taille() {
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    taille();
+    window.addEventListener("resize", taille, { passive: true });
+    var VERT = "16,199,110", DUREE = 1300, pts = [], tourne = false, lx = null, ly = null;
+    function surMouvement(e) {
+      var nx = e.clientX, ny = e.clientY, now = performance.now();
+      if (lx !== null && Math.abs(nx - lx) + Math.abs(ny - ly) < 3) return;
+      lx = nx; ly = ny;
+      pts.push({ x: nx, y: ny, t: now });
+      if (pts.length > 70) pts.shift();
+      if (!tourne) { tourne = true; window.requestAnimationFrame(pas); }
+    }
+    function pas(now) {
+      ctx.clearRect(0, 0, W, H);
+      while (pts.length && now - pts[0].t > DUREE) pts.shift();
+      if (mqR.matches) pts.length = 0;
+      if (!pts.length) { tourne = false; return; }
+      if (pts.length < 3) { window.requestAnimationFrame(pas); return; }
+      var n = pts.length, i, v, q = [];
+      // positions décalées sur la normale locale, en ondes de phase opposée
+      for (v = 0; v < 2; v++) {
+        q[v] = [];
+        for (i = 0; i < n; i++) {
+          var p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n - 1, i + 1)];
+          var dx = p1.x - p0.x, dy = p1.y - p0.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+          var vie = Math.max(0, 1 - (now - pts[i].t) / DUREE);
+          var o = Math.sin(now / 500 + i * 0.42 + v * Math.PI) * 5.5 * vie;
+          q[v].push({ x: pts[i].x - dy / d * o, y: pts[i].y + dx / d * o, vie: vie });
+        }
+      }
+      ctx.save();
+      ctx.lineCap = "butt"; ctx.lineJoin = "round";
+      for (v = 0; v < 2; v++) {
+        var c = q[v];
+        for (i = 1; i < n - 1; i++) {
+          var vi = c[i].vie; if (vi <= 0.02) continue;
+          var ax = (c[i - 1].x + c[i].x) / 2, ay = (c[i - 1].y + c[i].y) / 2;
+          var bx = (c[i].x + c[i + 1].x) / 2, by = (c[i].y + c[i + 1].y) / 2;
+          ctx.strokeStyle = "rgba(" + VERT + "," + (0.2 * vi * vi).toFixed(3) + ")";
+          ctx.lineWidth = 0.6 + 2.2 * vi;
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(c[i].x, c[i].y, bx, by); ctx.stroke();
+        }
+      }
+      ctx.restore();
+      window.requestAnimationFrame(pas);
+    }
+    window.addEventListener("mousemove", surMouvement, { passive: true });
+    doc.addEventListener("mouseleave", function () { pts.length = 0; lx = null; });
+  }
+
   function initCrans() {
     var main = doc.querySelector("main.crans");
     if (!main) return;
@@ -428,6 +496,7 @@
     initAnnee();
     initAccordeons();
     initCurseur();
+    initCurseurEnergie();
     initCrans();
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();

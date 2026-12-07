@@ -169,6 +169,8 @@ strong, b { font-weight: var(--fw-medium); }
   main.crans > .page-hero,
   main.crans ~ .pied { scroll-snap-align: start; }
   main.crans > .section, main.crans > .page-hero { scroll-snap-stop: normal; }
+  /* Le premier écran reste à 0 : sinon le calage le décale de 20 px (bandeau de préversion coupé). */
+  main.crans > :first-child { scroll-snap-align: none; }
 }
 
 @media (min-width: 1024px) and (min-height: 640px) {
@@ -596,11 +598,10 @@ svg.dessin .leger { opacity: .45; }
 .logos-rot__item--compact img { max-height: calc(var(--logo-tuile) - 30px); }  /* logo carré avec texte (Lugrin) */
 .logos-rot__item:hover img, .logos-rot__item:focus-within img { filter: none; opacity: 1; }
 .logos-rot__item a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--r-sm); }
-.logos-rot__item--vide { border-style: dashed; border-color: var(--c-line-strong); color: var(--c-ink-2); font-size: var(--fs-sm); text-align: center; }
 .logos-rot__item.is-sortant { opacity: 0; transform: translateY(8px); }
 .logos-rot__item.is-entrant { opacity: 0; transform: translateY(-8px); }
 .logos-rot__controles { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--fg-muted); }
-@media (max-width: 767px) { .logos-rot__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .logos-rot__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logos-rot__item { padding: 14px 14px; } .logos-rot__item img { max-width: 88%; } }
 
 /* ---------- 17. Étapes « 4 étapes, un seul interlocuteur » ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); counter-reset: etape; position: relative; }
@@ -1121,16 +1122,6 @@ main:focus, .pied:focus { outline: none; }
 /* ---------- 33. Corrections de rendu ---------- */
 
 .tc.tc--lignes { border-radius: var(--r-md); }
-
-/* Titres des quatre prestations sur une seule ligne dès 1180 px de large
-   (le plus long, « Rénovation énergétique », tient dans la carte) ; en dessous,
-   deux lignes réservées pour que texte et bouton restent alignés. */
-@media (min-width: 1024px) {
-  .accueil-prestations .card__titre { font-size: min(var(--fs-lg), 1.75vw, 24px); }
-}
-@media (min-width: 1024px) and (max-width: 1179px) {
-  .accueil-prestations .card__titre { font-size: var(--fs-lg); min-height: calc(2 * 1.25em); }
-}
 
 /* Cibles tactiles d'au moins 44 px sur petit écran (zone cliquable, pas forcément le visuel).
    Marges négatives là où la mise en page ne doit pas grandir. */
